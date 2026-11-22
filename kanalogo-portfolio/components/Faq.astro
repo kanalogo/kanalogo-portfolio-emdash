@@ -1,0 +1,193 @@
+---
+const { mainText,subText } = Astro.props;
+---
+
+<div class="faq">
+    <div class="faq__inner">
+      <div class="faq__items">
+        <details class="faq__item js-details" open="true">
+          <summary class="js-summary" >
+            <span class="faq__question">
+              <span class="faq__question-text">
+                {mainText}
+              </span>
+            </span>
+          </summary>
+          <div class="js-content">
+            <ul class="faq__answer">
+              <li class="faq__answer-text">
+                {subText}
+              </li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+  
+<style>
+/* ================================
+   本題のCSS
+=============================== */
+.faq {
+  padding-block: 20px;
+}
+.faq__inner {
+  width: min(calc(840px + 20px * 2), 100%);
+  padding-inline: 20px;
+  margin-inline: auto;
+}
+summary {
+  display: block;
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+.faq__items {
+  border-top: 1px solid #000;
+}
+.faq__item {
+    background-color: #A98270;
+  line-height: normal;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  color: #fff;
+}
+.faq__question {
+  padding-block: 11.5px 11.5px;
+  position: relative;
+  display: block;
+  padding-left: 20px;
+ 
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    background: #fff;
+    clip-path: polygon(0 0, 100% 0px, 50% 100%);
+    right: 29px;
+    width: 20px;
+    height: 20px;
+    transition: rotate 0.3s ease;
+  }
+  @media(any-hover: hover) {
+    &:hover {
+      cursor: pointer;
+    }
+  }
+}
+details[open] .faq__question::before {
+  rotate: 180deg;
+}
+
+.faq__question-text {
+  list-style: none;
+  position: relative;
+  color: #fff;
+  padding-inline: 47px 50px;
+  &::before {
+    content: 'Q';
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    left: 0;
+    font-size: 16px;
+    line-height: 1;
+  }
+}
+.faq__answer {
+  padding-bottom: 10px;
+  background-color: #F5F0EB;
+  color: #5C5752;
+  padding: 10px;
+  padding-left: 20px;
+}
+.faq__answer-text {
+  list-style: none;
+  position: relative;
+  padding-inline: 47px 20px;
+  &::before {
+    content: 'A';
+    position: absolute;
+    top: 6px;
+    left: 0;
+    font-size: 16px;
+    line-height: 1;
+  }
+}
+
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+  setUpAccordion();
+});
+
+const setUpAccordion = () => {
+  const details = document.querySelectorAll(".js-details");
+  const IS_OPENED_CLASS = "is-opened";
+
+  details.forEach((element) => {
+    const summary = element.querySelector(".js-summary");
+    const content = element.querySelector(".js-content");
+
+    summary.addEventListener("click", (event) => {
+      // デフォルトの挙動を無効化
+      event.preventDefault();
+
+      // is-openedクラスの有無で判定（detailsのopen属性の判定だと、アニメーション完了を待つ必要がありタイミング的に不安定になるため）
+      if (element.classList.contains(IS_OPENED_CLASS)) {
+        // アコーディオンを閉じるときの処理
+        // アイコン操作用クラスを切り替える(クラスを取り除く)
+        element.classList.toggle(IS_OPENED_CLASS);
+
+        // アニメーション実行
+        closingAnim(content, element).restart();
+      } else {
+        // アコーディオンを開くときの処理
+        // アイコン操作用クラスを切り替える(クラスを付与)
+        element.classList.toggle(IS_OPENED_CLASS);
+        // open属性を付与
+        element.setAttribute("open", "true");
+        // アニメーション実行
+        openingAnim(content).restart();
+      }
+    });
+  });
+}
+/**
+ * アコーディオンを閉じる時のアニメーション
+ */
+const closingAnim = (content, element) => gsap.to(content, {
+  height: 0,
+  opacity: 0,
+  duration: 0.4,
+  ease: "power3.out",
+  overwrite: true,
+  onComplete: () => {
+    // アニメーションの完了後にopen属性を取り除く
+    element.setAttribute("open","false");
+  },
+});
+
+/**
+ * アコーディオンを開く時のアニメーション
+ */
+const openingAnim = (content) => gsap.fromTo(
+  content,
+  {
+    height: 0,
+    opacity: 0,
+  },
+  {
+    height: "auto",
+    opacity: 1,
+    duration: 0.4,
+    ease: "power3.out",
+    overwrite: true,
+  }
+);
+
+</script>

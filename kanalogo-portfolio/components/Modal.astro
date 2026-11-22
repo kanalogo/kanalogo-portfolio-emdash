@@ -1,0 +1,42 @@
+---
+import { getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
+import { resolveStarterSiteIdentity } from "../src/utils/site-identity";
+const [settingsResult, menuResult] = await Promise.all([
+	getSiteSettingsWithCacheHint(),
+	getMenuWithCacheHint("drawer"),
+]);
+const { siteTitle, siteTagline, siteLogo } = resolveStarterSiteIdentity(
+	settingsResult.data,
+);
+const menu = menuResult.data;
+---
+
+<button class="drawer__icon js-show" aria-label="ハンバーガーメニュー">
+    <div class="drawer__icon--bar"></div>
+    <div class="drawer__icon--bar"></div>
+    <div class="drawer__icon--bar"></div>
+  </button>
+  
+  
+  <div class="drawer " aria-label="モバイルメニュー" aria-expanded="false">
+    <div class="drawer__body">
+      <ul class="drawer__list">
+        {
+            menu?.items.map((item) => (
+                <a
+                    href={item.url}
+                    target={item.target}
+                    rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
+                >
+                    {item.label}
+                </a>
+            ))
+        }
+      </ul>
+    </div>
+  </div>
+
+
+
+
+

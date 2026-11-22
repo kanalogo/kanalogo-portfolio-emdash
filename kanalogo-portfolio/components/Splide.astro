@@ -1,0 +1,152 @@
+---
+import { getEmDashCollection } from 'emdash';
+import { Image } from 'emdash/ui';
+import '@splidejs/splide/css';
+
+const { entries: posts, error } = await getEmDashCollection('works', {
+  limit: 10,
+  orderBy: { published_at: 'desc' },
+});
+
+if (error) {
+  throw error;
+}
+---
+
+{posts.length > 0 && (
+  <emdash-post-slider>
+    <section class="splide" aria-label="ブログ記事">
+      <div class="splide__track">
+        <ul class="splide__list">
+          {posts.map((post) => (
+            <li class="splide__slide">
+                <div class="slide-card">
+              <a href={`/works/${post.id}/`} class="post-card">
+                {post.data.featured_image && (
+                  <div class="post-card__image">
+                    <Image
+                      image={post.data.featured_image}
+                      width={640}
+                      height={400}
+                    />
+                  </div>
+                )}
+              </a>
+            </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </emdash-post-slider>
+)}
+
+<script>
+  import Splide from '@splidejs/splide';
+
+  class EmDashPostSlider extends HTMLElement {
+    private splide?: Splide;
+
+    connectedCallback() {
+      const slider = this.querySelector<HTMLElement>('.splide');
+
+      if (!slider || this.splide) return;
+
+      this.splide = new Splide(slider, {
+        perPage: 3,
+        perMove: 1,
+        gap: '36px',
+        rewind: true,
+        arrows: false,
+        focus: "center",
+        pagination: false,
+        type: "loop",
+      autoplay: true,
+      interval: 2400,
+      updateOnMove: true,
+      drag: true,
+      pauseOnHover: true,
+      pauseOnFocus: true,
+        breakpoints: {
+          1024: {
+            perPage: 2,
+          },
+          767: {
+            perPage: 1,
+            gap: '16px',
+          },
+        },
+      });
+
+      this.splide.mount();
+    }
+
+    disconnectedCallback() {
+      this.splide?.destroy(true);
+      this.splide = undefined;
+    }
+  }
+
+  if (!customElements.get('emdash-post-slider')) {
+    customElements.define('emdash-post-slider', EmDashPostSlider);
+  }
+</script>
+
+<style>
+  emdash-post-slider {
+    display: block;
+    min-width: 0;
+  }
+
+  .post-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .post-card__image {
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  .post-card__image :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 8 / 8;
+    object-fit: cover;
+  }
+
+  .post-card__title {
+    margin-top: 16px;
+    font-size: 18px;
+  }
+   .splide__track {
+    padding-block: 100px;
+  }
+
+ .slide-card {
+    --angle: 0deg;
+    --card-scale: 1;
+    max-width: 800px;
+    box-shadow: 5px 5px 4px 0 rgba(0,0,0, 0.25);
+
+    transform: rotate(var(--angle)) scale(var(--card-scale));
+    transition: transform 400ms ease, translate 400ms ease;
+  }
+
+   .splide__slide.is-prev .slide-card {
+    --angle: 8deg;
+    translate: 0 -80px;
+  }
+
+  .splide__slide.is-next .slide-card {
+    --angle: -8deg;
+    translate: 0 -80px;
+  }
+
+  .splide__slide.is-active .slide-card {
+    --angle: 0deg;
+    --card-scale: 0.95;
+  }
+</style>

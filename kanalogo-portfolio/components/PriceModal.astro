@@ -1,0 +1,131 @@
+---
+const { title,price,category,listName1,listPrice1,listName2,listPrice2,listName3,listPrice3,listName4,listPrice4,id } = Astro.props;
+---
+
+<div class="card dialog" id={id}>
+    <div class="card__inner">
+        <div class="card__top">
+            <p class="category">{category}</p>
+            <p class="title">{title}</p>
+        <p class="price">{price}</p>
+    </div><!-- /.card__top -->
+    <div class="card__bottom">
+        <ul class="list">
+            <li class="item"><p class="item__name">{listName1}</p><p class="item__price">{listPrice1}</p></li><!-- /.item -->
+            <li class="item"><p class="item__name">{listName2}</p><p class="item__price">{listPrice2}</p></li><!-- /.item -->
+            <li class="item"><p class="item__name">{listName3}</p><p class="item__price">{listPrice3}</p></li><!-- /.item -->
+            <li class="item"><p class="item__name">{listName4}</p><p class="item__price">{listPrice4}</p></li><!-- /.item -->
+        </ul><!-- /.list -->
+        <a href="/contact" class="button ">申し込む</a><!-- / -->
+    </div><!-- / -->
+</div><!-- /.card__inner -->
+</div><!-- /.card -->
+
+
+<style >
+    .card {
+        border-radius: 20px;
+        background-color: #FEF9EE;
+        box-shadow: 10px 10px 4px 0 rgba(0,0,0, 0.25);
+        min-width: 350px;
+        max-width: 850px;
+        width: 90%;
+        margin-inline: auto;
+        height: auto;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        translate: -50% -50%;
+        z-index: 233;
+        opacity: 0;
+	visibility: hidden;
+	z-index: -10;
+	transition: all 0.4s ease-in;
+    }
+    .card.js-show {
+        opacity: 1;
+        visibility: visible;
+        z-index: 233;
+    }
+    
+    .card__inner {
+        padding-block: 27px 24px;
+        padding-inline: 17px 7px;
+    }
+    .card__top {
+        padding-bottom: 22px;
+        border-bottom: 1px solid #A98270;
+    }
+    .category,
+    .price
+     {
+        font-size: 15px;
+        color: #A98270;
+    }
+    .title {
+        font-weight: 600;
+        font-size: 24px;
+        color: #4A4540;
+        line-height: 1.5;
+    }
+    .price {
+        padding-top: 22px;
+    }
+    .list {
+        margin-block: 50px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .item {
+        width: 80%;
+        font-size: 20px;
+        font-weight: 700;
+        padding-left: 1.3em;
+        padding-block: 12px;
+        margin-left: 1em;
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+        border-bottom: 1px solid #A98270;
+
+        &::before {
+            content: "";
+            position: absolute;
+            width: 13px;
+            height: 13px;
+            top: 50%;
+            translate: 0 -50%;
+            left: 0em;
+        }
+    }
+    .item__name {
+        flex-basis: 300px;
+    }
+    .item__price {
+        flex-basis: auto;
+    }
+    .button {
+        display: block;
+        width: 200px;
+        height: auto;
+        padding-block: 15px;
+        background-color: #C0D598;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: 700;
+        color: #fff;
+        text-align: center;
+        margin-inline: auto;
+        transition: box-shadow 0.3s ease;
+        cursor: pointer;
+
+        @media (hover: hover) {
+    &:hover {
+        box-shadow: 0px 0px 8px 0 rgba(0,0,0, 0.25);
+    }
+    }
+}
+
+</style>

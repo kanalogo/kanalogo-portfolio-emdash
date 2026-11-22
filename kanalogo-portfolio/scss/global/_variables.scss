@@ -1,0 +1,48 @@
+//_variables.scss
+$base-font-jp: "Noto Sans JP", sans-serif; // 日本語に指定するフォント
+$base-font-en:  "Montserrat", sans-serif;
+$static-font-jp: "Noto Serif JP", serif; // 英語に指定するフォント
+$fukidashi-font: "Zen Maru Gothic", sans-serif; //吹き出しに使用するフォント
+
+
+//===========================================
+//   レイアウト (単位は不要)
+//===========================================
+$pc-inner: 1200;  // pc版inner幅 
+$pc-sidePadding: 40; //pc版サイドのpadding
+$pc-inner-sum: calc($pc-inner + $pc-sidePadding * 2); 
+$pc-narrow-inner: 800; //狭いinner幅
+$pc-narrow-inner-sum: calc($pc-narrow-inner + $pc-sidePadding * 2); 
+$breakpoint: 768; // ブレイクポイント (pc版カンプとsp版カンプの境界)
+$sp-sidePadding: 20; //sp版サイドのpadding
+$pc-camp: 1440; // pc版のカンプサイズを入力
+$sp-camp: 390; // sp版のカンプサイズを入力
+$sp-inner: 354;
+$sp-inner-sum: calc($sp-inner + $sp-sidePadding * 2);
+
+$sm-breakpoint: 500; // small版ブレイクポイント
+
+
+//z-index
+$z-base-top: 22;
+$z-bas-high: 10;
+$z-middle-high: 6;
+$z-middle: 3;
+$z-low: 2;
+$z-base: 1;
+$z-nomal: 0;
+$z-hidden: -1;
+$Z-hidden-deep: -8;
+
+//===========================================
+//   カラー
+//===========================================
+$color-text: #5C5752; // テキストカラー
+$color-heading: #4A4540; // 見出しカラー
+$color-yellow: #DFCD3F; //黄色のアクセント色
+$color-green: #C0D598; //緑色のアクセント色
+$color-brown: #A98270; //ブラウンのアクセント色
+$white: #ffffff;
+$black: #000000;
+$back-ground: #F5F0EB; //背景色
+

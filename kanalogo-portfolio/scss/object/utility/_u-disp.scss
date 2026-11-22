@@ -1,0 +1,13 @@
+@use "../../global" as *;
+
+@include mq(pc) {
+  .sp-only {
+    display: none !important;
+  }
+}
+
+@include mq(sp) {
+  .pc-only {
+    display: none !important;
+  }
+}

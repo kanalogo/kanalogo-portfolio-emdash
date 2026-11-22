@@ -1,0 +1,49 @@
+---
+interface Props {
+  items: {
+    label: string;
+    href?: string;
+  }[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="breadcrumb" aria-label="パンくずリスト">
+  <ol>
+    {items.map((item, index) => (
+      <li>
+        {index > 0 && <span aria-hidden="true">›</span>}
+
+        {index === items.length - 1 ? (
+          <span aria-current="page">{item.label}</span>
+        ) : item.href ? (
+          <a href={item.href}>{item.label}</a>
+        ) : (
+          <span>{item.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1.2rem;
+  }
+
+  .breadcrumb li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  .breadcrumb li:last-child {
+    text-decoration: underline;
+  }
+</style>

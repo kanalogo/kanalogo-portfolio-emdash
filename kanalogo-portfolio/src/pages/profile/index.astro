@@ -1,0 +1,372 @@
+---
+import Base from "../../layouts/Base.astro";
+import Heading from './../../../components/Heading.astro';
+import Profile from './../../../components/About-pofile.astro';
+import APQuolify from './../../../asetts/image/AP-quoify.png';
+import FEQuolify from './../../../asetts/image/FE-quorify.png';
+import AboutImage from './../../../asetts/image/about.png';
+import VisionImage1 from './../../../asetts/image/Strength-Image1.png';
+import VisionImage2 from './../../../asetts/image/vision-image2.png';
+import YellowBg from './../../../asetts/image/yellow-bg.png';
+import GreenBg from './../../../asetts/image/green-bg.png';
+import BlueBg from './../../../asetts/image/blue-bg.png';
+import PageBottom from './../../layouts/Page-bottom.astro';
+import Breadcrumb from "./../../../components/Breadrumb.astro";
+
+---
+
+<Base title="プロフィール">
+	<section class="about">
+		<div class="l-inner">
+			<div class="breadcrumb__wrapper">
+			<Breadcrumb
+  items={[
+    { label: "ホーム", href: "/" },
+    { label: "プロフィール", href: "/profile/" }
+  ]}
+/>
+</div><!-- /.breadcrumb__wrapper -->
+		<Profile />
+		<div class="skill__block">
+		<ul class="skill__list">
+			<li class="skill__item">使用ツール｜Slack / Chatwork / Discord / GitHub</li><!-- /.skill_item -->
+			<li class="skill__item">稼働時間｜週30時間程度</li><!-- /.skill_item -->
+			<li class="skill__item">オンラインMTG｜Zoom / Google Meet</li><!-- /.skill_item -->
+			<li class="skill__item">作業環境｜専用の作業スペースあり</li><!-- /.skill_item -->
+		</ul><!-- /.skill__list -->
+		<p class="skill__text">ご連絡には原則24時間以内に返信します。<br /> 稼働日や対応時間については、案件開始前に共有します。</p><!-- /.skill__text -->
+		</div><!-- /.skill__block -->
+
+		<div class="about__bottom">
+			<Heading title="Value" subTitle="大切にしていること" />
+			<div class="quolify">
+				<img src={FEQuolify.src} alt="" class="quolify__image" />
+				<img src={APQuolify.src} alt="" class="quolify__image" />
+			</div><!-- /.quolify -->
+			<div class="value__description">
+				<p class="value__text">Web制作では、デザインを形にする技術だけでなく、<br />仕様の理解、進捗共有、納品後の修正しやすさも重要だと考えています。</p><!-- /.value__text -->
+				<p class="value__text">制作会社様の進行やルールに合わせ、次の3つを大切にしながら取り組みます。</p><!-- /.value__text -->
+			</div><!-- /.value__description -->
+			<div class="value__content">
+				<div class="value__card">
+					<p class="value__summary">■引き継ぎ・修正しやすいコードを書く</p><!-- /.value__summary -->
+					<p class="value__desc">自分だけが分かるコードではなく、別の担当者が見ても構造を理解しやすく、
+						修正や追加を行いやすい実装を心がけています。HTMLの構造、CSSの命名、ファイルの整理を統一し、
+						既存のコーディングルールがある場合は、プロジェクトの方針に合わせて対応します。</p><!-- /.value__text -->
+				</div><!-- /.value__card -->
+
+				<div class="value__card">
+					<p class="value__summary">■仕様や不明点を早めに確認する</p><!-- /.value__summary -->
+					<p class="value__desc">デザインや仕様について判断に迷う部分がある場合は、自己判断で進めず、内容を整理して早めに確認します。
+						質問だけをお送りするのではなく、考えられる対応方法も添えることで、ディレクター様やデザイナー様の確認負担を減らせるよう努めます。</p><!-- /.value__text -->
+				</div><!-- /.value__card -->
+
+				<div class="value__card">
+					<p class="value__summary">■デザインの意図を丁寧に再現する</p><!-- /.value__summary -->
+					<p class="value__desc">レイアウト、余白、文字サイズ、画像の配置など、デザインを構成する要素を確認しながら実装します。
+						見た目の再現に加え、レスポンシブ表示や操作性にも配慮し、デザイナー様が意図した表現を各デバイスで保てるよう調整します。</p><!-- /.value__text -->
+				</div><!-- /.value__card -->
+			</div><!-- /.value__content -->
+			
+		</div><!-- /.about__bottom -->
+			
+		</div><!-- /.l-inner -->
+	</section><!-- /.about -->
+
+	<section class="communication">
+	<div class="l-nallow-inner">
+		<div class="heading__center">
+			<Heading title="Communication" subTitle="制会社様との連携について" />
+		</div><!-- /.heading__center -->
+		<p class="comunication__summary">簡潔で分かりやすいコミュニケーション</p><!-- /.comu__title -->
+		<p class="comunication__text">外部パートナーへの依頼では、「現在どこまで進んでいるのか」「確認が必要なことは何か」が分かりやすいことが大切です。</p><!-- /.comunication__text -->
+		<p class="comunication__text">制作状況と確認事項を整理して共有し、担当者様が安心して進行を任せられる連携を心がけています。</p><!-- /.comunication__text -->
+
+		<div class="comunication__bottom">
+		<h3 class="comunication__title">進捗を確認しやすい情報共有</h3><!-- /.comunication__title -->
+		<div class="comunication__image"><img src={AboutImage.src} alt="" /></div><!-- / -->
+		<p class="comunication__description">ご希望に応じて、制作開始時にGoogleスプレッドシートの「進捗共有シート」を用意します。制作会社様が使用している管理方法やツールがある場合は、既存の運用ルールに合わせて対応します。</p><!-- /.comunication__title -->
+		<h3 class="comunication__title">進捗共有シート</h3><!-- /.comunication__title -->
+
+		<div class="comunication__card">
+			<p class="comunication__copy">進捗共有シートでは、次の内容を整理します。</p><!-- /.comunication__copy -->
+			<ul class="comunication__list">
+			<li class="comunication__item">基本情報、仕様、支給資料</li><!-- /.comunication__item -->
+			<li class="comunication__item">確認事項と回答状況資料</li><!-- /.comunication__item -->
+			<li class="comunication__item">ページごとの進捗状況支給資料</li><!-- /.comunication__item -->
+			<li class="comunication__item">修正内容と対応状況</li><!-- /.comunication__item -->
+			<li class="comunication__item">品質チェックの結果</li><!-- /.comunication__item -->
+			<li class="comunication__item">今後の作業予定</li><!-- /.comunication__item -->
+		</ul><!-- /.comunication__list -->
+		</div><!-- /.comunication__card -->
+	</div><!-- /.communication__bottom -->
+	</div><!-- /.l-inner -->	
+	</section><!-- /.communication -->
+
+	<section class="vision">
+		<div class="l-inner">
+			<div class="vision__content --first">
+				<div class="vision__content-left">
+					<Heading title="Strength" subTitle="現場で活かせる強み" />
+					<div class="vision__description">
+						<h3 class="vision__title">段取りと責任感で、 <br />案件を最後までやり切る。</h3><!-- /.vision__title -->
+						<p class="vision__text">サービス・飲食業界で20年以上、接客、販売、在庫管理、仕込み量の調整、後輩指導などに携わってきました。
+							限られた時間のなかで優先順位を決め、必要な準備を整え、予定どおり業務を進める力を身につけています。</p><!-- /.vision__text -->
+						<p class="vision__text">Web制作においても、ゴールと納期から逆算して作業を整理し、一つずつ着実に進めます。
+							仕様変更や想定外の問題が発生した場合も、状況を確認し、必要な対応を早めに共有します。</p><!-- /.vision__text -->
+						<p class="vision__text">長年の業務で培った継続力と責任感を生かし、制作会社様が安心して案件を任せられる外部パートナーを目指しています。</p><!-- /.vision__text -->
+					</div><!-- / -->
+				</div><!-- / -->
+				<div class="vision__content-right">
+					<img src={VisionImage1.src} alt="" class="vision__content-image">
+				</div>
+			</div><!-- /.vision__content -->
+
+			<div class="vision__content --second">
+				<div class="vision__content-left">
+					<Heading title="Vision" subTitle="今後の展望" />
+					<div class="vision__description">
+						<h3 class="vision__title">必要なときに声をかけていただける、<br />長期的な制作パートナーへ。</h3><!-- /.vision__title -->
+						<p class="vision__text">コーディング、WordPress、Shopifyの技術をさらに磨き、制作会社様の案件状況に合わせて
+							柔軟に対応できるパートナーを目指しています。</p><!-- /.vision__text -->
+						<p class="vision__text">一度きりの納品で終わるのではなく、案件ごとのルールや制作方針を理解し、
+							継続してご依頼いただくほど連携しやすくなる関係を築いていきたいと考えています。</p><!-- /.vision__text -->
+						<p class="vision__text">「実装を安心して任せられる」「また次の案件も相談したい」と思っていただけるよう、
+							技術力、対応力、コミュニケーションのすべてを高めながら、制作チームを支えていきます。</p><!-- /.vision__text -->
+					</div><!-- / -->
+				</div><!-- / -->
+				<div class="vision__content-right">
+					<img src={VisionImage2.src} alt="" class="vision__content-image">
+				</div>
+			</div><!-- /.vision__content -->
+		</div><!-- /.l-inner -->
+	</section><!-- /.vision -->
+	<PageBottom />
+</Base>
+
+<style define:vars={{
+    yellow: `url(${YellowBg.src})`,
+	blue: `url(${GreenBg.src})`,
+	green: `url(${BlueBg.src})`
+}}>
+.breadcrumb__wrapper {
+	display: flex;
+	justify-content: flex-end;
+	padding-top: 40px;
+}
+	.skill__block {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 15px;
+	}
+	.skill__list {
+		padding: 32px;
+		background-color: #fff;
+		border-radius: 40.35px;
+		max-width: 675px;
+		width: 100%;
+
+		margin-inline: auto;
+	}
+	.skill__item,
+	.skill__text {
+		font-size: 20px;
+		line-height: 1.6;
+		letter-spacing: 0.016em;
+		padding-block: 4px;
+	}
+	.skill__text {
+		line-height: 1.8;
+		padding-block: 0;
+	}
+	.about__bottom {
+		margin-top: 92px;
+		position: relative;
+		padding-block: 39.41px 66px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+	.quolify {
+	position: absolute;
+	top: 0;
+	left: -34px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.quolify__image {
+	width: 176px;
+	height: auto;
+	aspect-ratio: 1;
+}
+.quolify__image:last-child {
+	width: 200px;
+	
+}
+.quolify__image img {
+	object-fit: contain;
+}
+.value__description {
+	display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 14px;
+		margin-block: 48px;
+}
+.value__text,
+.value__desc {
+		font-size: 16px;
+		line-height: 1.6;
+		letter-spacing: 0.016em;
+		
+	}
+	.value__card {
+		padding: 18px 18px 36px;
+		border-radius: 30px;
+		background-color: #fff;
+		max-width: 341px;
+		height: auto;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+	.value__summary {
+		font-size: 16px;
+		font-weight: 700;
+		line-height: 1.8;
+		letter-spacing: 0.016em;
+	}
+	.value__desc {
+		padding-inline: 12px;
+	}
+	.value__content {
+		display: flex;
+		justify-content: space-between;
+		gap: 24px;
+		margin-top: 12px;
+	}
+	.communication {
+		padding-block: 152px 87.16px;
+		background-color: #fff;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		background-image: var(--yellow);
+	background-repeat-y: repeat;
+	background-size: contain;
+	}
+
+	.heading__center {
+		text-align: center;
+		margin-bottom: 22px;
+	}
+	.comunication__summary {
+		font-size: 24px;
+		letter-spacing: 0.025em;
+		text-align: center;
+		margin-bottom: 42px;
+	}
+	.comunication__text,
+	.comunication__description {
+		font-size: 16px;
+		line-height: 1.6;
+		letter-spacing: 0.025em;
+		max-width: 583px;
+		margin-inline: auto;
+	}
+	.comunication__text + p {
+		margin-top: 24px;
+	}
+	.comunication__title {
+		padding-block: 26px;
+		border-radius: 30px;
+		text-align: center;
+		width: 685px;
+		display: block;
+		background-color: #DFCD3F;
+		color: #fff;
+		font-size: 32px;
+		font-weight: 900;
+		line-height: 1;
+		letter-spacing: 0.025em;
+		margin-top: 62px;
+		
+		
+	}
+	.comunication__bottom {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	
+	}
+	.comunication__image {
+		margin-block: 18px 26px;
+		width: 685px;
+	}
+	.comunication__card {
+		margin-top: 72px;
+		padding: 27.34px 40px;
+		border: 1px solid #5C5752;
+		border-radius: 30px;
+	}
+	.comunication__copy,
+	.comunication__item {
+		font-size: 16px;
+		line-height: 1.6;
+		letter-spacing: 0.016em;
+	}
+	.comunication__list {
+		margin-top: 24px;
+	}
+	.comunication__item {
+		padding-block: 16px;
+		list-style: disc;
+		margin-left: 1em;
+	}
+	.vision {
+		padding-block: 203px 96px;
+	}
+	.vision__content + div {
+		margin-top: 172px;
+	}
+	.vision__content {
+		display: flex;
+		justify-content: space-between;
+		gap:24px;
+	}
+	.vision__content.--second {
+		flex-direction: row-reverse;
+	}
+	.vision__content-image {
+		width: 500px;
+		height: auto;
+	}
+	.vision__content-right {
+		flex-shrink: 0;
+	}
+	.vision__content-left {
+		width: 100%;
+		max-width: 575px;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 62px;
+	}
+	.vision__title {
+		font-size: 24px;
+		line-height: 1.3;
+		letter-spacing: 0.004em;
+		margin-bottom: 28px;
+	}
+	.vision__text {
+		font-size: 15px;
+		line-height: 1.6;
+		letter-spacing: 0.008em;
+	}
+	.vision__text + p {
+		margin-top: 24px;
+	}
+	
+</style>

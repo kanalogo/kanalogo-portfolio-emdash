@@ -1,0 +1,128 @@
+---
+ import Heading from './../components/Heading.astro';
+import UserImage from './../asetts/image/user.png';
+import SkilImage from './../asetts/image/skills.png';
+---
+
+
+<section class="profile" id="profile">
+    <div class="l-inner">
+        <div class="profile-top">
+            <div class="profile-top__left">
+                <Heading title="About me" subTitle="私について"/>
+                <p class="profile__copy">岡山県出身、個人事業主</p>
+                <p class="profile__logo">kanal<span>o</span>go</p>
+            <div class="profile__desc">
+                <ul class="plofile__list">
+                    <li class="plofile__item"><p class="plofile__list-copy">Coding</p><p class="plofile__list-text">更新・運用まで<br> 考えた扱いやすい実装</p></li>
+                    <li class="plofile__item"><p class="plofile__list-copy">Design</p><p class="plofile__list-text">デザインの意図まで<br>汲み取り丁寧に再現</p></li>
+                    <li class="plofile__item"><p class="plofile__list-copy">Partnership</p><p class="plofile__list-text">制作会社の<br> 一員として連携</p></li>
+                </ul><!-- /.plofile__list -->
+            </div><!-- /.profile__desc -->
+            </div><!-- / -->
+
+            <div class="profile-top__right">
+                <div class="image__block">
+                    <img src={UserImage.src} alt=""></div>
+                </div><!-- / -->
+
+            </div><!-- /.profile-top -->
+
+            <div class="profile-bottom">
+                <div class="profile-bottom__left">
+                    <Heading title="Skill" subTitle="スキル"/>
+                    </div><!-- / -->
+                <div class="profile-bottom__right">
+                    <div class="profile__skil-image">
+                        <img src={SkilImage.src} alt="">
+                    </div>
+                    
+                </div><!-- / -->
+            </div>
+            <p class="profile__link"><a href="">KANALOGOについて詳しく見る▷▷▷</a></p><!-- /.profile__link -->
+    </div><!-- /.l-inner -->
+</section>
+
+<style>
+.profile {
+    padding-block: 28px 46px;
+    background-color: #F5F0EB;
+}
+.profile-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+}
+.profile__copy {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 900;
+    font-size: 29.74px;
+    line-height: 1;
+    margin-top: 16px;
+}
+.profile__logo {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 900;
+    font-size: 88.59px;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+.profile__logo span {
+    color: #DFCD3F;
+}
+
+.profile__desc {
+    margin-top: 50px;
+}
+
+.plofile__list {
+    border-radius: 30px;
+    padding-block: 28px;
+    padding-inline: 16px;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+}
+.plofile__item {
+    flex-basis: 33%;
+    text-align: center;
+    border-right: 1px solid #5C5752;
+}
+.plofile__item:last-child {
+    border-right: none;
+}
+.plofile__list-copy,
+.plofile__list-text {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.014em;
+    line-height: 1.6;
+}
+.plofile__list-text {
+    font-weight: 400;
+    padding-top: 12px;
+}
+.image__block {
+    width: 403px;
+    aspect-ratio: 1;
+}
+.profile-bottom {
+    margin-block: 81px 9px;
+    display: flex;
+    gap: 64px;
+    align-items: center;
+
+}
+.profile__link {
+    text-align: right;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+    line-height: 1.6;
+}
+.profile__link a {
+    text-decoration: underline;
+}
+</style>

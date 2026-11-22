@@ -1,0 +1,11 @@
+@use "../../global" as *;
+
+.u-font {
+  font-family: $base-font-en;
+  &__jp {
+    font-family: $base-font-jp;
+  }
+  &__en {
+    font-family: $base-font-en;
+  }
+}

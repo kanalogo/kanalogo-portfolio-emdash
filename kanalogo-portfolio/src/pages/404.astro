@@ -1,9 +1,54 @@
 ---
+import Heading from './../../components/Heading.astro';
 import Base from "../layouts/Base.astro";
+import FaqImage from './../../asetts/image/faq-image1.png';
+import PageBottom from './../layouts/Page-bottom.astro';
+import Breadcrumb from "./../../components/Breadrumb.astro";
 ---
+<Base title="ページが見つかりません">
+<section class="not-found">
+    <div class="l-inner">
+		<div class="breadcrumb__wrapper">
+		<Breadcrumb
+		items={[
+		  { label: "ホーム", href: "/" },
+		  { label: "404", href: "/404/" }
+		]}
+	  />
+	  </div>
+        <div class="contents">
+            <div class="main">
+                <div class="faq__image">
+                    <img src={FaqImage.src} alt="">
+                </div><!-- /.faq__image -->
+                <Heading title="Not Found" subTitle="ページが見つかりません"/>
+                <div class="content">
+					<p class="text">お探しのページは見つかりませんでした。<br/>
+					もう一度確かめてからアクセスしてください。</p><!-- /.text -->
+				</div><!-- /.content -->
+            </div><!-- /.main -->
 
-<Base title="Not Found">
-	<h1>Page not found</h1>
-	<p>The page you're looking for doesn't exist.</p>
-	<a href="/">Go home</a>
+        </div><!-- /.contents -->
+    </div><!-- /.l-inner -->
+</section><!-- /.contact -->
+<PageBottom />
 </Base>
+
+<style>
+	.breadcrumb__wrapper {
+	display: flex;
+	justify-content: flex-end;
+	padding-top: 40px;
+}
+	.main {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		align-items: center;
+		margin-block: 96px;
+	}
+	.text {
+		font-size: 18px;
+		line-height: 1.6;
+	}
+</style>

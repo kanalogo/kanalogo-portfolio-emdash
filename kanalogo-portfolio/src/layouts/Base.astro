@@ -4,6 +4,10 @@ import { EmDashHead, EmDashBodyStart, EmDashBodyEnd } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import LiveSearch from "emdash/ui/search";
 import { resolveStarterSiteIdentity } from "../utils/site-identity";
+import Footer from './../layouts/Footer.astro';
+import X from './../../asetts/image/x.png';
+import "../../scss/style.css";
+import Drawer from './../../components/Modal.astro';
 
 interface Props {
 	title: string;
@@ -57,26 +61,37 @@ const pageCtx = createPublicPageContext({
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{fullTitle}</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Sans+JP:wght@100..900&family=Noto+Serif+JP:wght@200..900&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 		<EmDashHead page={pageCtx} />
 	</head>
 	<body>
 		<EmDashBodyStart page={pageCtx} />
 
-		<header>
-			<nav>
-				<a href="/">
-					{
-						siteLogo ? (
-							<img
-								src={siteLogo.url}
-								alt={siteLogo.alt || siteTitle}
-								style="height:48px;width:auto;margin:-8px 0;display:block;"
-							/>
-						) : (
-							siteTitle
-						)
-					}
-				</a>
+		<header class="header">
+			<div class="inner">
+				<h1 class="header__logo">
+					<a href="/">
+						{
+							siteLogo ? (
+								<img
+									src={siteLogo.url}
+									alt={siteLogo.alt || siteTitle}
+									style="height:auto;width:289px;margin:-8px 0;display:block;"
+									class="header__image"
+									width="289"
+								/>
+							) : (
+								siteTitle
+							)
+						}
+					</a>
+				</h1>
+			<nav class="navigation headerNav">
+			
 				{
 					menu?.items.map((item) => (
 						<a
@@ -88,14 +103,96 @@ const pageCtx = createPublicPageContext({
 						</a>
 					))
 				}
-				<LiveSearch placeholder="Search..." collections={["posts", "pages"]} />
 			</nav>
+			<div class="contact__btn">
+			<a href="/contact">お問い合わせ</a>
+		</div><!-- /.contact__btn -->
+		<div class="header__icon">
+			<a href=""><img src={X.src} alt=""></a>
+		</div><!-- /.header__ic -->
+		</div><!-- /.inner -->
 		</header>
+		<Drawer />
 
 		<main>
 			<slot />
 		</main>
 
 		<EmDashBodyEnd page={pageCtx} />
+		
+		<Footer />
 	</body>
 </html>
+
+<style>
+.header {
+	padding-block: 20px;
+	padding-inline: 17px 30.25px;
+	background: #A98270;
+}
+.inner {
+	max-width: 1440px;
+	margin-inline: auto;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+.header__logo {
+        font-family: "Montserrat", sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1.4;
+		color: #fff;
+		transition: opacity 0.3s ease;
+
+	@media (hover: hover) {
+    &:hover {
+      opacity: 0.8;
+    }
+    }
+}
+.header__image {
+	width: 100%;
+	height: auto;
+	object-fit: contain;
+}
+.navigation {
+	background-color: #fff;
+	border-radius: 30px;
+
+}
+.navigation a {
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 49px;
+	padding-inline: 30px;
+	transition: opacity 0.3s ease;
+
+	@media (hover: hover) {
+    &:hover {
+      opacity: 0.6;
+    }
+  }
+}
+.contact__btn {
+	background-color: #fff;
+	border-radius: 30px;
+}
+.contact__btn a {
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 49px;
+	padding-inline: 30px;
+
+	transition: opacity 0.3s ease;
+
+	@media (hover: hover) {
+    &:hover {
+      opacity: 0.6;
+    }
+  }
+}
+</style>
+
+<script src="./../../asetts/js/main.js"></script>
+

@@ -1,0 +1,132 @@
+---
+import { getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
+import { resolveStarterSiteIdentity } from "../utils/site-identity";
+const [settingsResult, menuResult] = await Promise.all([
+	getSiteSettingsWithCacheHint(),
+	getMenuWithCacheHint("primary"),
+]);
+const { siteTitle, siteTagline, siteLogo } = resolveStarterSiteIdentity(
+	settingsResult.data,
+);
+const menu = menuResult.data;
+import HeaderLogo from './../../asetts/image/logo.png';
+---
+
+<footer class="footer">
+    <div class="l-inner ">
+        <div class="footer__block">
+       <div class="footer__left">
+            <div class="footer__logo">	<a href="/">
+                {
+                    siteLogo ? (
+                        <img
+                            src={siteLogo.url}
+                            alt={siteLogo.alt || siteTitle}
+                            style="height:auto;width:289px;margin:-8px 0;display:block;"
+                            class="footer__image"
+                            width="289"
+                        />
+                    ) : (
+                        siteTitle
+                    )
+                }
+            </a></div>
+            <ul class="footter__sns">
+            <li><a href="">X</a></li>
+            <li><a href="">Instagram</a></li>
+            <li><a href="">Linkdin</a></li>
+            </ul>
+        </div>
+        <div class="footer__right">
+            <ul class="footer__navi">
+                {
+                    menu?.items.map((item) => (
+                        <a
+                            href={item.url}
+                            target={item.target}
+                            rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
+                        >
+                            {item.label}
+                        </a>
+                    ))
+                }
+               
+            </ul><!-- /.footer-navi -->
+        </div><!-- /.footer-right -->
+        </div>
+            <p class="copyright"><small>&copy; 2026 Kanalogo Studio all reserved.</small></p><!-- /.copyright -->
+            
+          
+     </div><!-- /.inn -->
+</footer>
+
+<style>
+    .footer {
+        background-color: #A98270;
+        padding-block: 30px 16px;
+        color: #fff;
+    }
+    .footer__logo {
+        font-family: "Montserrat", sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1.4;
+    }
+    .footer__block {
+        display: flex;
+        align-items: center;
+
+    }
+    .footer__left {
+        flex-basis: 50%;
+    }
+    .footter__sns {
+        margin-top: 16px;
+        display: flex;
+        gap: 18.99px;
+        font-weight: 900;
+    }
+    .footer__right {
+        flex-basis: 50%;
+    }
+    .footer__navi {
+        display: flex;
+        flex-direction: column;
+    }
+    .footer__navi a {
+        font-size: 24px;
+        line-height: 49px;
+        font-weight: 900;
+        display: inline-block;
+        width: fit-content;
+        position: relative;
+
+        @media (hover: hover) {
+    &:hover {
+        &::before {
+            scale: 1;
+        }
+    }
+  }
+
+        &::before {
+            content: '';
+            width: 100%;
+            height: 2px;
+            background-color: #fff;
+            position: absolute;
+            left: 50%;
+            translate: -50%;
+            bottom: 0px;
+            scale: 0 1;
+            border-radius: 20px;
+            transform-origin: left ;
+            transition: scale 0.3s ease;
+        }
+    }
+    .copyright {
+        font-size: 14px;
+        letter-spacing: 0.02em;
+        text-align: right;
+    }
+</style>

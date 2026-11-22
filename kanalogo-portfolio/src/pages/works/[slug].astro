@@ -1,0 +1,298 @@
+---
+import {
+	getEmDashEntry,
+	getSeoMeta,
+	decodeSlug,
+	getSiteSettings,
+	getEmDashCollection ,
+} from "emdash";
+import { Image, PortableText, WidgetArea } from "emdash/ui";
+import Base from "../../layouts/Base.astro";
+import { resolveStarterSiteIdentity } from "../../utils/site-identity";
+import YellowBg from './../../../asetts/image/yellow-bg.png';
+import GreenBg from './../../../asetts/image/green-bg.png';
+import BlueBg from './../../../asetts/image/blue-bg.png';
+import WorkBottom from './../../layouts/work-single-bottom.astro';
+import Breadcrumb from "./../../../components/Breadrumb.astro";
+const { entries: works, error } = await getEmDashCollection('works');
+const slug = decodeSlug(Astro.params.slug);
+
+if (!slug) {
+	return Astro.rewrite("/404");
+}
+
+const { entry: post, cacheHint } = await getEmDashEntry("works", slug);
+
+if (!post) {
+	return Astro.rewrite("/404");
+}
+
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+const { siteTitle } = resolveStarterSiteIdentity(await getSiteSettings());
+
+// SEO meta from content fields
+const seo = getSeoMeta(post, {
+	siteTitle,
+	siteUrl: Astro.url.origin,
+	path: Astro.url.pathname.replace(/\/$/, ""),
+});
+
+// Taxonomy terms are already hydrated onto the entry by getEmDashEntry.
+const tags = post.data.terms?.tag ?? [];
+const categories = post.data.terms?.category ?? [];
+const descriptions = post.data.descriptions ?? [];
+const thumbnails = post.data.thumbnails ?? [];
+---
+
+<Base
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	canonical={seo.canonical}
+	image={seo.ogImage}
+	content={{ collection: "works", id: post.data.id, slug }}
+>
+<section class="work-single">
+<div class="l-inner">
+	<div class="breadcrumb__wrapper">
+		<Breadcrumb
+items={[
+{ label: "ホーム", href: "/" },
+{ label: "制作実績", href: "/works/"},
+{ label: post.data.title ?? "制作実績詳細" }
+]}
+/>
+</div><!-- /.breadcrumb__wrapper -->
+<div class="post__contents">
+
+	
+	<article class="main__content">
+		<div class="thumb__block">
+		<div class="main__thumb">
+			{
+				post.data.featured_image && (
+					<div {...post.edit.featured_image}>
+						<Image image={post.data.featured_image} />
+					</div>
+				)
+			}
+		</div>
+		<div class="child__thumb">
+			{thumbnails.map((thumb) => (
+			<div class="thumb__1">
+					<Image image={thumb.first_image}/>
+			</div>
+			<div class="thumb__1">
+				<Image image={thumb.second_image}/>
+			</div>
+			<div class="thumb__1 thumb__movie">
+				{
+					post.data.featured_image && (
+						<div {...post.edit.featured_image}>
+							<Image image={post.data.featured_image} />
+						</div>
+					)
+				}
+			
+			</div>
+				))}
+		</div>
+		</div>
+		<div class="description__block">
+			{descriptions.map((desc) => (
+			<dl class="desc__list">
+				<dt class="desc__title"><p>担当範囲</p></dt><!-- /.desc__title -->
+				<dd class="desc__content"><p>{desc.area}</p></dd><!-- /.desc__conte -->
+			</dl>
+			<dl class="desc__list">
+				<dt class="desc__title"><p>制作期間</p></dt><!-- /.desc__title -->
+				<dd class="desc__content"><p>{desc.trem}</p></dd><!-- /.desc__conte -->
+			</dl>
+			<dl class="desc__list">
+				<dt class="desc__title"><p>価格</p></dt><!-- /.desc__title -->
+				<dd class="desc__content"><p>{desc.price}</p></dd><!-- /.desc__conte -->
+			</dl>
+			<dl class="desc__list">
+				<dt class="desc__title"><p>Github URL</p></dt><!-- /.desc__title -->
+				<dd class="desc__content"><a>{desc.github}</a></dd><!-- /.desc__conte -->
+			</dl>
+			<dl class="desc__list">
+				<dt class="desc__title"><p>使用技術</p></dt><!-- /.desc__title -->
+				<dd class="desc__content"><p>{desc.tequinic}</p></dd><!-- /.desc__conte -->
+			</dl>
+			<dl class="desc__list">
+				<dt class="desc__title"><p>アニメーション</p></dt><!-- /.desc__title -->
+				<dd class="desc__content"><p></p>{desc.anime}</dd> 
+				
+			</dl>
+			))}
+		</div>
+		
+	</article>
+
+
+	<aside class="side__content">
+		<div class="side__inner">
+		<h2 {...post.edit.title}>{post.data.title}</h2>
+		 
+		<div class="excerpt__block">
+			<p class="except"{...post.edit.excerpt}>{post.data.excerpt}</p>
+			<div class="url__block">
+				<div class="url__icon">URL</div>
+				<a class="url__link"{...post.edit.url}>{post.data.url}</a>
+			</div>
+		</div>
+
+		<div class="idea___block">
+			<h3 class="idea__title">実装で 工夫した点</h3>
+			<p class="idea__content" {...post.edit.idea_point}>{post.data.idea_point} </p>
+		</div>
+		<div class="solution___block">
+			<h3 class="solution__title">課題と 解決策</h3>
+			<p class="solution__content"{...post.edit.solu_point}>{post.data.solu_point}</p>
+		</div>
+
+	</div><!-- /.side__inner -->
+	</aside>
+
+</div><!-- /.post__content -->
+</div><!-- /.l-inner -->
+</section><!-- /.work-single -->
+<WorkBottom  />
+</Base>
+
+<style define:vars={{
+    yellow: `url(${YellowBg.src})`,
+	blue: `url(${GreenBg.src})`,
+	green: `url(${BlueBg.src})`
+}}>
+.breadcrumb__wrapper {
+	display: flex;
+	justify-content: flex-end;
+	margin-bottom: 40px;
+}
+.work-single {
+	background-image: var(--yellow);
+	background-repeat-y: repeat;
+	background-size: contain;
+	padding-block: 108px 64px;
+}
+	.post__contents {
+		
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 35px;
+
+	}
+
+	.main__thumb {
+		width: 100%;
+		aspect-ratio: 1;
+
+	}
+	.child__thumb {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 47px;
+		margin-top: -50px;
+	}
+	.thumb__1 {
+		width: 100%;
+		aspect-ratio: 1;
+		cursor: pointer;
+	}
+	.description__block {
+		padding-top: 47px;
+
+	}
+	.desc__list {
+		margin-bottom: 16px;
+		display: flex;
+		align-items: center;
+		gap:21px;
+
+	}
+	.desc__title p,
+	.desc__content p,
+	.desc__content a
+	{
+		font-size: 16px;
+		line-height: 1.6;
+		letter-spacing: 0.02em;
+		
+	}
+	.desc__title p {
+		font-weight: 700;
+		line-height: 1.6;
+		padding: 5.5px 22px ;
+		border-radius: 10px;
+		border: 1px solid #5C5752;
+		width: 172px;
+		text-align: center;
+		
+	}
+	.desc__content {
+		width: calc(100% - 172px - 21px);
+		border-bottom: 1px solid #5C5752;
+	}
+	.desc__content ,
+	.desc__content a{
+		display: block;
+	padding-block: 16px;
+	
+	}
+	.desc__content a {
+		text-decoration: underline;
+	}
+	.side__inner {
+		position: sticky;
+		top:40px;
+		display: flex;
+		flex-direction: column;
+		gap: 60px;
+	}
+	h2 {
+		font-size: 36px;
+		font-weight: 700;
+		line-height: 1.6;
+		
+	}
+	h3 {
+		font-size: 24px;
+		font-weight: 700;
+		line-height: 1.6;
+		letter-spacing: 0.016em;	
+	}
+	.excerpt__block {
+		display: flex;
+		flex-direction: column;
+		gap: 29px;
+	}
+	.side__content p {
+		font-size: 16px;
+		font-weight: 400;
+		line-height: 1.6;
+		letter-spacing: 0.016em;
+	}
+	.url__icon {
+		padding: 10px;
+		display: inline-block;
+		border: 1px solid #5C5752;
+	}
+	.url__block {
+		display: flex;
+		align-items: center;
+		gap: 15px;
+		padding-top: 11px;
+	}
+	.solution___block,
+	.idea___block {
+		display: flex;
+		flex-direction: column;
+		gap: 29px;
+	}
+	.url__link {
+		text-decoration: underline;
+	}
+
+</style>

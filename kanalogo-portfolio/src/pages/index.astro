@@ -1,50 +1,456 @@
 ---
-import { getEmDashCollection, getSiteSettings } from "emdash";
-import { Image } from "emdash/ui";
+
 import Base from "../layouts/Base.astro";
 import { resolveStarterSiteIdentity } from "../utils/site-identity";
+import APQuolify from './../../asetts/image/AP-quoify.png';
+import FEQuolify from './../../asetts/image/FE-quorify.png';
+import Heading from './../../components/Heading.astro';
+import Button from './../../components/Button.astro';
+import WorksCard from './../../components/Works-card.astro';
+import WorksImage from './../../asetts/image/pancake.jpeg';
+import ServiceCard from './../../components/Service-card.astro';
+import ServiceImage1 from './../../asetts/image/serviceImage1.png';
+import ServiceImage2 from './../../asetts/image/service-Image2.png';
+import Profile from './../../components/About-pofile.astro';
+import FlowCard from './../../components/Flow-card.astro';
+import FlowIcon1 from './../../asetts/image/flow-icon1.png';
+import FlowIcon2 from './../../asetts/image/flow-icon2.svg';
+import FlowIcon3 from './../../asetts/image/flow-icon3.svg';
+import FlowIcon4 from './../../asetts/image/flow-icon4.svg';
+import PriceCard from './../../components/Price-card.astro';
+import PriceModal from './../../components/PriceModal.astro';
+import FaqItem from './../../components/Faq.astro';
+import PagetopIcon from './../../asetts/image/TopBack.png';
+import FrontBg from './../../asetts/image/front-bg.png';
+import YellowBg from './../../asetts/image/yellow-bg.png';
+import GreenBg from './../../asetts/image/green-bg.png';
+import BlueBg from './../../asetts/image/blue-bg.png';
+import SplideBlock from './../../components/Splide.astro';
+import PageBottom from './../layouts/Page-bottom.astro';
 
-const { entries: posts, cacheHint } = await getEmDashCollection("posts", {
-	orderBy: { published_at: "desc" },
-	limit: 10,
+
+import {
+  getEmDashCollection,
+  getSiteSettings,
+  getTermsForEntries,
+} from "emdash";
+import { Image } from "emdash/ui";
+
+const cursor = Astro.url.searchParams.get("cursor") || undefined;
+
+const {
+  entries: animations,
+  cacheHint: animationCacheHint,
+  nextCursor,
+} = await getEmDashCollection("animation", {
+  orderBy: { published_at: "desc" },
+  limit: 9,
+  cursor,
 });
-const { siteTitle, siteTagline } = resolveStarterSiteIdentity(
-	await getSiteSettings(),
+
+const {
+  entries: works,
+  cacheHint: worksCacheHint,
+} = await getEmDashCollection("works", {
+  orderBy: { published_at: "desc" },
+  limit: 10,
+});
+
+const categoriesByWork = await getTermsForEntries(
+  "works",
+  works.map((work) => work.data.id),
+  "cat",
 );
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const worksWithCategories = works.map((work) => ({
+  work,
+  categories: categoriesByWork.get(work.data.id) ?? [],
+}));
+
+const { siteTitle, siteTagline } = resolveStarterSiteIdentity(
+  await getSiteSettings(),
+);
+
+if (Astro.cache?.enabled) {
+  Astro.cache.set(animationCacheHint);
+  Astro.cache.set(worksCacheHint);
+}
+const animation = animations.map((post) => {
+  const movie = post.data.movie;
+  const storageKey = movie?.meta?.storageKey;
+
+  const movieUrl =
+    typeof storageKey === "string"
+      ? Astro.locals.emdash?.getPublicMediaUrl?.(storageKey)
+      : movie?.provider === "external"
+        ? movie.src
+        : movie?.url;
+
+  return {
+    post,
+    movieUrl,
+  };
+});
 ---
 
 <Base title={siteTitle} description={siteTagline}>
-	<h1>Recent Posts</h1>
+	<div class="contents__block">
+	<section class="fv" id="fv">
+		<div class="l-inner">
+		<div class="fv-top">
+			<div class="fv__summary">
+			<p class="fv__copy">実装力 × 課題解決</p><!-- /.fv__copy -->
+			<p class="fv__catch">Shopify・WordPress</p><!-- /.fv__catch -->
+			<p class="fv__logo">kanal<span>o</span>go</p>
+			<p class="fv__job">－Web Coder－</p><!-- /.fv__job -->
+			<ul class="fv__list">
+				<li class="fv__item"><p class="fv__list-copy">ECサイト構築</p><p class="fv__list-text">Shopifyを活用した<br> 運用しやすいEC構築</p></li>
+				<li class="fv__item"><p class="fv__list-copy">Design</p><p class="fv__list-text">デザインカンプを<br>忠実にWebへ再現</p></li>
+				<li class="fv__item"><p class="fv__list-copy">CMS構築</p><p class="fv__list-text">WordPress活用<br>更新しやすいサイト構築</p></li>
+			</ul><!-- /.plofile__list -->
+		</div><!-- /.fv__summary -->
 
-	{
-		posts.length === 0 ? (
-			<p>
-				No posts yet. <a href="/_emdash/admin/content/posts/new">Create one</a>.
-			</p>
-		) : (
-			<ul>
-				{posts.map((post) => (
-					<li>
-						<a href={`/posts/${post.id}`}>
-							{post.data.featured_image && (
-								<div {...post.edit.featured_image}><Image image={post.data.featured_image} /></div>
+			<div class="quolify">
+				<img src={FEQuolify.src} alt="" class="quolify__image">
+				<img src={APQuolify.src} alt="" class="quolify__image">
+			</div><!-- /.quolify -->
+			</div><!-- /.fv-top -->
+
+			<div class="fv__bottom">
+				<SplideBlock />
+			</div><!-- /.fv__bottom -->
+		</div><!-- /.l-inner -->
+	</section><!-- /.fv -->
+
+	<section class="animation" id="animation">
+		<div class="l-inner">
+			<Heading title="Animation" subTitle="アニメーション" />
+			<ul class="block__grid">
+				{animation.map(({ post, movieUrl }) => (
+				  <li>
+					<a href={`/posts/${post.id}`}>
+						{movieUrl && (
+								<div {...post.edit.movie} class="image__block"><video src={movieUrl} autoplay muted loop playsinline></video></div>
 							)}
-							<h2 {...post.edit.title}>{post.data.title}</h2>
-						</a>
-						{post.data.excerpt && <p {...post.edit.excerpt}>{post.data.excerpt}</p>}
-						{post.data.publishedAt && (
-							<time datetime={post.data.publishedAt.toISOString()}>
-								{post.data.publishedAt.toLocaleDateString("en-US", {
-									year: "numeric",
-									month: "long",
-									day: "numeric",
-								})}
-							</time>
-						)}
-					</li>
+		  
+					  <h2 {...post.edit.title} class="animation__title">
+						{post.data.title}
+					  </h2>
+					</a>
+				  </li>
 				))}
-			</ul>
-		)
-	}
+			  </ul>
+	
+			<div class="buttton__block">
+			<Button title="アニメーション一覧を見る" url="animation" />
+		</div><!-- /.buttton__block -->
+			
+		</div><!-- /.l-inner -->
+		
+	</section><!-- /.animation -->
+
+	<section class="service" id="service">
+		<div class="l-nallow-inner ">
+			<div class="heading-center">
+			<Heading title="Service" subTitle="提供内容" />
+		</div><!-- /.heading-center -->
+			<div class="block__flex service__flex">
+				<ServiceCard title="WordPress構築" image={ServiceImage1} text="オリジナルテーマを中心に、デザインカンプからWordPressサイトを構築します。更新性や保守性にも配慮し、納品後も扱いやすいサイトに仕上げます。" copy1="デザインを忠実に、" copy2="運用しやすいサイト。" />
+				<ServiceCard title="Shopify構築" image={ServiceImage2} text="Dawnをベースに、デザインや運用に合わせたShopifyストアを構築・カスタマイズします。セクション追加やレイアウト調整など、日々の運用を考えた設計に対応します。" copy1="ブランドに合わせた" copy2="使いやすいECサイト。" />
+			</div><!-- /.block__grid -->
+			
+		</div><!-- /.l-inner -->
+		
+	</section><!-- /.animation -->
+
+	<Profile />
+
+	<section class="flow" id="flow">
+		<div class="l-inner">
+			<div class="heading-center">
+				<Heading title="Flow" subTitle="制作の流れ" />
+			</div><!-- /.heading-center -->
+			<div class="blocks__flex">
+				<FlowCard title="要件確認" image={FlowIcon1} text="いただいたデザイン・画面一覧・動き・フォーム等を確認し、不明点は質問表で即解消。合意後、着手します。"/>
+				<FlowCard title="セットアップ" image={FlowIcon2} text="コーディング方針（命名規則・ブレークポイント・対応ブラウザ）を確定し、確認用URLを常時公開します。。"/>
+				<FlowCard title="実装・レビュー" image={FlowIcon3} text="ページ単位で実装し、日次で反映。確認事項や修正は「情報共有シート」で管理します。"/>
+				<FlowCard title="検証・納品・保証" image={FlowIcon4} text="主要ブラウザ・実機で検証し、計測タグ・フォーム送信もテスト。ZipまたはGitで納品。納品後30日間は当方起因の不具合を無償対応します。"/>
+			</div><!-- /.block__flex -->
+		</div><!-- /.l-inner -->
+	</section><!-- /#flow.flow -->
+
+	<section class="price" id="price">
+		<div class="l-inner ">
+			<div class="heading-center">
+			<Heading title="Price" subTitle="価格" />
+		</div><!-- /.heading-center -->
+			<div class="block__flex price__flex">
+				<PriceCard dataId="modal_card3" title="LPコーディング" price="1ページ/ 60,000円（税抜）～"  category="Landing Page"  list1="HTML・CSS・JavaScriptでの実装" list2="デザインカンプからのコーディング" list3="BEM・FLOCSSを用いた設計" list4="保守性を考慮したコード設計"/>
+				<PriceCard dataId="modal_card2" title="オリジナルテーマ制作" price="80,000円（税抜）～"  category="WordPress"  list1="オリジナルテーマ開発" list2="お知らせ・ブログ機能の実装" list3="ユーザー自身で更新できるCMS構築" list4="拡張性を考慮したサイト設計"/>
+				<PriceCard dataId="modal_card1" title="Shopify構築" price="1ページ/ 60,000円（税抜）～"  category="Shopify"  list1="ShopifyでのECサイト構築" list2="商品登録・決済設定" list3="アプリを使用した機能構築" list4="Liquidを使用したコード設計"/>
+				
+				
+			</div><!-- /.block__grid -->
+			
+		</div><!-- /.l-inner -->
+		
+	</section><!-- /.animation -->
+	<div class="modal-bg modal__inner"></div><!-- /.modal-bg -->
+	<PriceModal id="modal_card1" title="Shopify構築" price="1ページ/ 60,000円（税抜）～"  category="Shopify"  listName1="基本料金" listName2="下層ページ(1P)" listName3="メタフィールド" listName4="アプリの追加"
+	listPrice1="60,000円" listPrice2="20,000円" listPrice3="5,000円" listPrice4="20,000円"/>
+	<PriceModal id="modal_card2" title="オリジナルテーマ制作" price="80,000円（税抜）～"  category="WordPress"  listName1="基本料金" listName2="下層ページ(1P)" listName3="カスタムフィールド" listName4="お問い合わせフォーム"
+	listPrice1="80,000円" listPrice2="20,000円" listPrice3="10,000円" listPrice4="20,000円"/>
+	<PriceModal id="modal_card3" title="LPコーディング" price="1ページ/ 60,000円（税抜）～"  category="Landing Page"  listName1="基本料金" listName2="セクション追加" listName3="アニメーション" listName4="修正・変更"
+	listPrice1="60,000円" listPrice2="20,000円" listPrice3="10,000円" listPrice4="5,000円"/>
+
+	<section class="faq" id="faq">
+		<div class="l-inner ">
+			<div class="heading-center">
+			<Heading title="FAQ" subTitle="よくあるご質問" />
+		</div><!-- /.heading-center -->
+			<div class="column__flex">
+				<FaqItem mainText="WordPressを使ったホームページを制作できますか" subText="はい。オリジナルテーマ制作や既存テーマのカスタマイズに対応しています。お知らせやブログなど、お客様自身で更新できるサイトも構築可能です。"/>
+				<FaqItem mainText="公開後のサポートはありますか？" subText="はい。オリジナルテーマ制作や既存テーマのカスタマイズに対応しています。お知らせやブログなど、お客様自身で更新できるサイトも構築可能です。"/>
+				<FaqItem mainText="既存サイトの修正・リニューアルも依頼できますか？" subText="はい。オリジナルテーマ制作や既存テーマのカスタマイズに対応しています。お知らせやブログなど、お客様自身で更新できるサイトも構築可能です。"/>
+				<FaqItem mainText="Shopifyを使ったECサイトも制作できますか？" subText="はい。オリジナルテーマ制作や既存テーマのカスタマイズに対応しています。お知らせやブログなど、お客様自身で更新できるサイトも構築可能です。"/>
+				<FaqItem mainText="公開後のサポートはありますか？" subText="はい。オリジナルテーマ制作や既存テーマのカスタマイズに対応しています。お知らせやブログなど、お客様自身で更新できるサイトも構築可能です。"/>
+				<FaqItem mainText="制作費用はどのくらいですか？" subText="はい。オリジナルテーマ制作や既存テーマのカスタマイズに対応しています。お知らせやブログなど、お客様自身で更新できるサイトも構築可能です。"/>
+				<FaqItem mainText="継続的な保守・更新も依頼できますか？" subText="はい。オリジナルテーマ制作や既存テーマのカスタマイズに対応しています。お知らせやブログなど、お客様自身で更新できるサイトも構築可能です。"/>
+				
+				
+			</div><!-- /.block__grid -->
+			
+		</div><!-- /.l-inner -->
+		
+	</section><!-- /.animation -->
+	<button class="page-top" id="">
+	<img src={PagetopIcon.src} alt=""></button><!-- /.page-top -->
+</div><!-- /.contents-block -->
+<PageBottom />
 </Base>
+
+<style define:vars={{
+    yellow: `url(${YellowBg.src})`,
+	blue: `url(${GreenBg.src})`,
+	green: `url(${BlueBg.src})`,
+	front: `url(${FrontBg.src})`
+}}>
+	.contents__block {
+		overflow-x: hidden;
+		max-width: 100vw;
+	}
+	.fv {
+		padding-block: 42px 84px;
+		background-image: var(--front);
+		background-repeat: no-repeat;
+		background-size: 100% 100%;
+	}
+	.fv-top {
+		position: relative;
+		
+	}
+	.fv__summary {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+	.fv__copy {
+		display: inline-block;
+		font-size: 24px;
+		letter-spacing: 0.025em;
+		font-weight: 700;
+		color: #A98270;
+		padding: 10px 40px;
+		background-color: #fff;
+	}
+	.fv__catch {
+		margin-top: 16px;
+		display: inline-block;
+		font-family: "Montserrat", sans-serif;
+		font-size: 29.74px;
+		font-weight: 900;
+		line-height: 1.8;
+		color: #fff;
+		padding-inline: 117px;
+		background-color: #A98270;
+	}
+	.fv__logo {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 900;
+    font-size: 88.59px;
+    line-height: 1.2;
+	color: #A98270;
+    text-transform: uppercase;
+}
+.fv__logo span {
+    color: #DFCD3F;
+}
+.fv__job {
+	font-family: "Montserrat", sans-serif;
+    font-weight: 900;
+    font-size: 29.74px;
+    line-height: 1.4;
+	color: #A98270;
+    
+}
+.fv__list {
+	margin-top: 12px;
+    padding-block: 28px;
+    padding-inline: 16px;
+	width: 577px;
+    display: flex;
+    align-items: center;
+}
+.fv__item {
+    flex-basis: 33%;
+    text-align: center;
+    border-right: 1px solid #5C5752;
+}
+.fv__item:last-child {
+    border-right: none;
+}
+.fv__list-copy,
+.fv__list-text {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.014em;
+    line-height: 1.6;
+}
+.fv__list-text {
+    font-weight: 400;
+    padding-top: 12px;
+}
+.fv__bottom {
+	margin-left: calc(50% - 50vw);
+	margin-right: calc(50% - 50vw);
+}
+.quolify {
+	position: absolute;
+	top: 50%;
+	translate: 0 -50%;
+	right: -34px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.quolify__image {
+	width: 176px;
+	height: auto;
+	aspect-ratio: 1;
+}
+.quolify__image:last-child {
+	width: 200px;
+	
+}
+.quolify__image img {
+	object-fit: contain;
+}
+.fv__bottom {
+	height: 452px;
+	margin-top: -60px;
+}
+.animation {
+	background-color: #fff;
+	padding-block: 70px 171.46px;
+}
+.block__grid {
+	margin-block: 63px 56px;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+	gap:20px;
+
+}
+.modal-bg {
+	width: 100vw;
+	height: 100vh;
+	background-color: rgba(169, 130, 112, 0.8);
+	position: fixed;
+	top:0;
+	left:0;
+	opacity: 0;
+	visibility: hidden;
+	z-index: -10;
+	transition: all 0.4s ease-in;
+}
+.modal-bg.js-show {
+	opacity: 1;
+	visibility: visible;
+	z-index: 211;
+}
+.animation {
+	background-image: var(--yellow);
+	background-repeat: no-repeat;
+	background-size: 100% 100%;
+}
+.faq {
+	background-image: var(--yellow);
+	background-repeat: no-repeat;
+	background-size: 100% 100%;
+}
+.animation__title {
+	font-weight: 600;
+        font-size: 18px;
+        line-height: 1.4;
+        text-align: center;
+		padding-block: 12px;
+		text-transform: uppercase;
+}
+.buttton__block {
+	display: grid;
+	place-items: center;
+}
+.service {
+	background-color: #FEF9EE;
+	padding-block: 70px 94px;
+}
+.block__flex {
+	display: flex;
+	justify-content: space-between;
+	gap: 40px;
+}
+.service__flex {
+	margin-top: 33px;
+}
+.heading-center {
+	text-align: center;
+}
+
+.flow {
+	padding-block: 70px;
+	background-color:#FEF9EE ;
+}
+.blocks__flex {
+	display: flex;
+	gap: 24px;
+	align-items: center;
+	margin-top: 79px;
+}
+.price {
+	padding-block: 70px 172.96px;
+	background-color: #fff;
+}
+.price__flex {
+	margin-top: 40px;
+}
+.faq {
+	background-color: #fff;
+	padding-block: 32px 172px;
+	position: relative;
+}
+.column__flex {
+	display: flex;
+	flex-direction: column;
+	margin-top: 36px;
+	gap:0px;
+	margin-bottom: 12px;
+}
+.page-top {
+	width: 96px;
+	height: 96px;
+	position: fixed;
+	bottom: 172.9px;
+	right: 62.5px;
+	z-index: 100;
+	cursor: pointer;
+}
+</style>

@@ -1,0 +1,235 @@
+---
+import { getEmDashCollection, getTermsForEntries } from "emdash";
+import { Image } from "emdash/ui";
+import Base from "../../layouts/Base.astro";
+import YellowBg from './../../../asetts/image/yellow-bg.png';
+import GreenBg from './../../../asetts/image/green-bg.png';
+import BlueBg from './../../../asetts/image/blue-bg.png';
+import PageBottom from './../../layouts/Page-bottom.astro';
+const cursor = Astro.url.searchParams.get("cursor") || undefined;
+const {
+	entries: posts,
+	cacheHint,
+	nextCursor,
+} = await getEmDashCollection("animation", {
+	orderBy: { published_at: "desc" },
+	limit: 10,
+	cursor,
+});
+
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+// Single batched query for tags across every post, instead of calling
+// getEntryTerms() per post (which would be N round-trips).
+const tagsByEntry = await getTermsForEntries(
+	"works",
+	posts.map((p) => p.data.id),
+	"cat",
+);
+const postsWithTags = posts.map((post) => {
+  const movie = post.data.movie;
+  const storageKey = movie?.meta?.storageKey;
+
+  const movieUrl =
+    typeof storageKey === "string"
+      ? Astro.locals.emdash?.getPublicMediaUrl?.(storageKey)
+      : movie?.provider === "external"
+        ? movie.src
+        : movie?.url;
+
+  return {
+    post,
+    tags: tagsByEntry.get(post.data.id) ?? [],
+    movieUrl,
+  };
+});
+
+import Heading from './../../../components/Heading.astro';
+import Breadcrumb from "./../../../components/Breadrumb.astro";
+---
+
+<Base title="アニメーション一覧">
+	<section class="animation">
+	<div class="l-inner">
+		<div class="breadcrumb__wrapper">
+			<Breadcrumb
+  items={[
+    { label: "ホーム", href: "/" },
+    { label: "アニメーション", href: "/animation/" }
+  ]}
+/>
+</div><!-- /.breadcrumb__wrapper -->
+	<Heading title="Animation" subTitle="アニメーション" />
+	<div class="contents">
+		<div class="side">
+			
+			<ul class="cat__list">
+				<li class="cat__item">すべて</li><!-- /.cat__item -->
+				<li class="cat__item">スクロール</li><!-- /.cat__item -->
+				<li class="cat__item">文字</li><!-- /.cat__item -->
+				<li class="cat__item">スライダー</li><!-- /.cat__item -->
+			</ul><!-- /.cat__list -->
+		</div><!-- /.side -->
+		<div class="main">
+	{
+		postsWithTags.length === 0 ? (
+			<p>No posts yet.</p>
+		) : (
+			<ul class="content__grid">
+				
+				{postsWithTags.map(({ post, movieUrl }) => (
+					<li class="">
+						<a href={`/posts/${post.id}`}>
+							{movieUrl && (
+								<div {...post.edit.movie} class="image__block"><video src={movieUrl} autoplay muted loop playsinline></video></div>
+							)}
+							<h2 {...post.edit.title} class="title">{post.data.title}</h2>
+						</a>
+					</li>
+				))}
+			</ul>
+		)
+	}
+	</div><!-- /.main -->
+	</div><!-- /.contents -->
+	<nav aria-label="Pagination" class="pagination">
+		{cursor && <a href="/animation" class="pagination__item">最初のページ</a>}
+		{
+			nextCursor && (
+				<a href={`/animation?cursor=${encodeURIComponent(nextCursor)}` } class="pagination__item" >
+					次のページへ
+				</a>
+			)
+		}
+	</nav>
+</div><!-- /.l-inner -->
+</section><!-- /.works -->
+<PageBottom />
+</Base>
+
+<style define:vars={{
+    yellow: `url(${YellowBg.src})`,
+	blue: `url(${GreenBg.src})`,
+	green: `url(${BlueBg.src})`
+}}>
+.breadcrumb__wrapper {
+	display: flex;
+	justify-content: flex-end;
+}
+
+	.animation {
+		padding-block: 98px;
+        background-image: var(--yellow);
+	background-repeat-y: repeat;
+	background-size: contain;
+	}
+
+
+	.contents {
+		margin-top: 32px;
+		display: grid;
+		grid-template-columns: minmax(200px, auto) 1fr;
+		gap: 40px;
+		
+	}
+	.side {
+		
+	}
+
+	.cat__list {
+		display: flex;
+		flex-direction: column;
+		gap: 32px;
+		padding-inline: 20px;
+		position: sticky;
+		top:30px;
+	}
+	.cat__item {
+		display: block;
+        min-width: 72px;
+        border-radius: 20px;
+        border: 1px solid #4A4540;
+        padding-block: 10px;
+        padding-inline: 12px;
+        text-align: center;
+        font-size: 18px;
+        transition: box-shadow 0.3s ease;
+        cursor: pointer;
+
+        @media (hover: hover) {
+    &:hover {
+        box-shadow: 0px 0px 8px 0 rgba(0,0,0, 0.25);
+    }
+    }
+        
+		
+	}
+	.content__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		gap: 40px;
+	}
+	.image__block {
+        width: 100%;
+        aspect-ratio: 1.5 / 1;
+        margin-inline: auto;
+    }
+    .image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+    }
+    .title {
+        font-weight: 600;
+        font-size: 18px;
+        line-height: 1.4;
+        text-align: center;
+		padding-block: 12px;
+		text-transform: uppercase;
+    }
+	.excerpt {
+		font-weight: 400;
+        font-size: 16px;
+        line-height: 1.4;
+		padding-bottom: 14px;
+	}
+    .category {
+        padding-block: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .category__link {
+        display: inline-block;
+        border-radius: 20px;
+        border: 1px solid #4A4540;
+        padding-block: 10px;
+        padding-inline: 32px;
+        text-align: center;
+        font-size: 14px;
+        cursor: pointer;
+        background-color: #fff;
+    }
+	.category__link + a {
+		margin-left: 18px;
+	}
+    .pagination {
+		margin-top: 34px;
+		padding-block: 18px;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+
+	}
+	.pagination__item {
+		font-family: "Montserrat", sans-serif;
+		font-size: 18px;
+		font-weight: 700;
+		line-height: 1.2;
+		text-decoration: underline;
+	}
+    .pagination__item + a {
+        margin-left: 28px;
+    }
+</style>
