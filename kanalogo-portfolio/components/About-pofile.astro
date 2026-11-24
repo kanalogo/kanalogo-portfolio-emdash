@@ -39,7 +39,7 @@ import SkilImage from './../asetts/image/skills.png';
                     
                 </div><!-- / -->
             </div>
-            <p class="profile__link"><a href="">KANALOGOについて詳しく見る▷▷▷</a></p><!-- /.profile__link -->
+            <p class="profile__link"><a href="/profile">KANALOGOについて詳しく見る▷▷▷</a></p><!-- /.profile__link -->
     </div><!-- /.l-inner -->
 </section>
 
@@ -47,12 +47,24 @@ import SkilImage from './../asetts/image/skills.png';
 .profile {
     padding-block: 28px 46px;
     background-color: #F5F0EB;
+
+    @media screen and ( max-width:768px ){
+        padding-block: 51px 42px;
+		}
 }
 .profile-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
+    width: fit-content;
+    margin-inline: auto;
+
+    @media screen and ( max-width:768px ){
+			flex-direction: column-reverse;
+            justify-content: center;
+            gap: 46px;
+		}
 
 }
 .profile__copy {
@@ -61,6 +73,10 @@ import SkilImage from './../asetts/image/skills.png';
     font-size: 29.74px;
     line-height: 1;
     margin-top: 16px;
+
+    @media screen and ( max-width:768px ){
+        font-size: 16px;
+		}
 }
 .profile__logo {
     font-family: "Montserrat", sans-serif;
@@ -68,6 +84,10 @@ import SkilImage from './../asetts/image/skills.png';
     font-size: 88.59px;
     line-height: 1.2;
     text-transform: uppercase;
+
+    @media screen and ( max-width:768px ){
+        font-size: 50px;
+		}
 }
 .profile__logo span {
     color: #DFCD3F;
@@ -75,6 +95,10 @@ import SkilImage from './../asetts/image/skills.png';
 
 .profile__desc {
     margin-top: 50px;
+
+    @media screen and ( max-width:768px ){
+        margin-top: 23px;
+		}
 }
 
 .plofile__list {
@@ -84,14 +108,27 @@ import SkilImage from './../asetts/image/skills.png';
     background-color: #fff;
     display: flex;
     align-items: center;
+
+    @media screen and ( max-width:768px ){
+        flex-direction: column;
+        gap: 10px;
+		}
 }
 .plofile__item {
     flex-basis: 33%;
     text-align: center;
     border-right: 1px solid #5C5752;
+
+    @media screen and ( max-width:768px ){
+       flex-basis: 100%;
+       width: 80%;
+       border-right: none;
+       border-bottom: 1px solid #5C5752;
+       padding-bottom: 18px;
+		}
 }
 .plofile__item:last-child {
-    border-right: none;
+    border: none;
 }
 .plofile__list-copy,
 .plofile__list-text {
@@ -99,6 +136,10 @@ import SkilImage from './../asetts/image/skills.png';
     font-weight: 700;
     letter-spacing: 0.014em;
     line-height: 1.6;
+
+    @media screen and ( max-width:768px ){
+       font-size: 14px;
+		}
 }
 .plofile__list-text {
     font-weight: 400;
@@ -107,6 +148,12 @@ import SkilImage from './../asetts/image/skills.png';
 .image__block {
     width: 403px;
     aspect-ratio: 1;
+
+    @media screen and ( max-width:768px ){
+       width: 300px;
+		}
+
+    
 }
 .profile-bottom {
     margin-block: 81px 9px;
@@ -114,6 +161,19 @@ import SkilImage from './../asetts/image/skills.png';
     gap: 64px;
     align-items: center;
 
+    @media screen and ( max-width:768px ){
+        margin-block: 18px 9px;
+        gap: 24px;
+		}
+
+}
+
+.profile__skil-image img {
+    
+
+    @media screen and ( max-width:768px ){
+        object-fit: 200% 200%;
+		}
 }
 .profile__link {
     text-align: right;
@@ -121,6 +181,10 @@ import SkilImage from './../asetts/image/skills.png';
     font-weight: 700;
     letter-spacing: 0.025em;
     line-height: 1.6;
+
+    @media screen and ( max-width:768px ){
+        font-size: 20px;
+		}
 }
 .profile__link a {
     text-decoration: underline;

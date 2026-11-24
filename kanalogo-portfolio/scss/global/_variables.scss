@@ -17,7 +17,7 @@ $breakpoint: 768; // ブレイクポイント (pc版カンプとsp版カンプ�
 $sp-sidePadding: 20; //sp版サイドのpadding
 $pc-camp: 1440; // pc版のカンプサイズを入力
 $sp-camp: 390; // sp版のカンプサイズを入力
-$sp-inner: 354;
+$sp-inner: 456;
 $sp-inner-sum: calc($sp-inner + $sp-sidePadding * 2);
 
 $sm-breakpoint: 500; // small版ブレイクポイント

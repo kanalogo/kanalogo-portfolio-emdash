@@ -138,11 +138,21 @@ if (error) {
    .splide__slide.is-prev .slide-card {
     --angle: 8deg;
     translate: 0 -80px;
+
+    @media screen and ( max-width:768px ){
+      --angle: 0deg;
+      translate: 0;
+		}
   }
 
   .splide__slide.is-next .slide-card {
     --angle: -8deg;
     translate: 0 -80px;
+
+    @media screen and ( max-width:768px ){
+      --angle: 0deg;
+      translate: 0;
+		}
   }
 
   .splide__slide.is-active .slide-card {

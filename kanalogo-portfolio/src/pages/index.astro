@@ -1,7 +1,6 @@
 ---
 
 import Base from "../layouts/Base.astro";
-import { resolveStarterSiteIdentity } from "../utils/site-identity";
 import APQuolify from './../../asetts/image/AP-quoify.png';
 import FEQuolify from './../../asetts/image/FE-quorify.png';
 import Heading from './../../components/Heading.astro';
@@ -27,9 +26,12 @@ import GreenBg from './../../asetts/image/green-bg.png';
 import BlueBg from './../../asetts/image/blue-bg.png';
 import SplideBlock from './../../components/Splide.astro';
 import PageBottom from './../layouts/Page-bottom.astro';
+import { resolveStarterSiteIdentity } from "./../utils/site-identity";
 
 
 import {
+	getEmDashEntry,
+	getSeoMeta,
   getEmDashCollection,
   getSiteSettings,
   getTermsForEntries,
@@ -91,9 +93,37 @@ const animation = animations.map((post) => {
     movieUrl,
   };
 });
+
+const frontslug = "/";
+
+const { entry: page, error } = await getEmDashEntry("pages", frontslug);
+
+if (error) {
+  console.error("プロフィールの取得に失敗しました", error);
+  return new Response("プロフィールの取得に失敗しました", { status: 500 });
+}
+
+if (!page) {
+  return Astro.rewrite("/404");
+}
+
+const settings = await getSiteSettings();
+
+const seo = getSeoMeta(page, {
+  siteTitle,
+  siteUrl: settings.url || Astro.site?.origin || Astro.url.origin,
+  titleSeparator: settings.seo?.titleSeparator,
+  path: Astro.url.pathname,
+});
 ---
 
-<Base title={siteTitle} description={siteTagline}>
+<Base 
+title={seo.title}
+pageTitle={seo.ogTitle}
+description={seo.description}
+canonical={seo.canonical}
+image={seo.ogImage}
+>
 	<div class="contents__block">
 	<section class="fv" id="fv">
 		<div class="l-inner">
@@ -154,9 +184,13 @@ const animation = animations.map((post) => {
 			<div class="heading-center">
 			<Heading title="Service" subTitle="提供内容" />
 		</div><!-- /.heading-center -->
-			<div class="block__flex service__flex">
+			<div class=" service__flex">
+				<div class="">
 				<ServiceCard title="WordPress構築" image={ServiceImage1} text="オリジナルテーマを中心に、デザインカンプからWordPressサイトを構築します。更新性や保守性にも配慮し、納品後も扱いやすいサイトに仕上げます。" copy1="デザインを忠実に、" copy2="運用しやすいサイト。" />
+			</div><!-- / -->
+				<div class="">
 				<ServiceCard title="Shopify構築" image={ServiceImage2} text="Dawnをベースに、デザインや運用に合わせたShopifyストアを構築・カスタマイズします。セクション追加やレイアウト調整など、日々の運用を考えた設計に対応します。" copy1="ブランドに合わせた" copy2="使いやすいECサイト。" />
+			</div><!-- / -->
 			</div><!-- /.block__grid -->
 			
 		</div><!-- /.l-inner -->
@@ -185,10 +219,15 @@ const animation = animations.map((post) => {
 			<Heading title="Price" subTitle="価格" />
 		</div><!-- /.heading-center -->
 			<div class="block__flex price__flex">
+				<div class="">
 				<PriceCard dataId="modal_card3" title="LPコーディング" price="1ページ/ 60,000円（税抜）～"  category="Landing Page"  list1="HTML・CSS・JavaScriptでの実装" list2="デザインカンプからのコーディング" list3="BEM・FLOCSSを用いた設計" list4="保守性を考慮したコード設計"/>
+			</div>
+				<div class="">
 				<PriceCard dataId="modal_card2" title="オリジナルテーマ制作" price="80,000円（税抜）～"  category="WordPress"  list1="オリジナルテーマ開発" list2="お知らせ・ブログ機能の実装" list3="ユーザー自身で更新できるCMS構築" list4="拡張性を考慮したサイト設計"/>
+			</div><!-- / -->
+				<div class="">
 				<PriceCard dataId="modal_card1" title="Shopify構築" price="1ページ/ 60,000円（税抜）～"  category="Shopify"  list1="ShopifyでのECサイト構築" list2="商品登録・決済設定" list3="アプリを使用した機能構築" list4="Liquidを使用したコード設計"/>
-				
+			</div><!-- / -->
 				
 			</div><!-- /.block__grid -->
 			
@@ -235,15 +274,17 @@ const animation = animations.map((post) => {
 	green: `url(${BlueBg.src})`,
 	front: `url(${FrontBg.src})`
 }}>
-	.contents__block {
-		overflow-x: hidden;
-		max-width: 100vw;
-	}
+	
 	.fv {
 		padding-block: 42px 84px;
 		background-image: var(--front);
 		background-repeat: no-repeat;
 		background-size: 100% 100%;
+		position: relative;
+
+		@media screen and ( max-width:768px ){
+		padding-block: 135px 176px;
+		}
 	}
 	.fv-top {
 		position: relative;
@@ -262,6 +303,11 @@ const animation = animations.map((post) => {
 		color: #A98270;
 		padding: 10px 40px;
 		background-color: #fff;
+
+		@media screen and ( max-width:768px ){
+			font-size: 15px;
+			padding: 5px 24px;
+		}
 	}
 	.fv__catch {
 		margin-top: 16px;
@@ -273,6 +319,16 @@ const animation = animations.map((post) => {
 		color: #fff;
 		padding-inline: 117px;
 		background-color: #A98270;
+
+		@media screen and ( max-width:768px ){
+			font-size: 15px;
+			margin-top: 8px;
+			display: block;
+			padding-inline: 20px;
+			width: 100%;
+			max-width: 320px;
+			text-align: center;
+		}
 	}
 	.fv__logo {
     font-family: "Montserrat", sans-serif;
@@ -281,6 +337,10 @@ const animation = animations.map((post) => {
     line-height: 1.2;
 	color: #A98270;
     text-transform: uppercase;
+
+	@media screen and ( max-width:768px ){
+			font-size: 48px;
+		}
 }
 .fv__logo span {
     color: #DFCD3F;
@@ -291,6 +351,10 @@ const animation = animations.map((post) => {
     font-size: 29.74px;
     line-height: 1.4;
 	color: #A98270;
+
+	@media screen and ( max-width:768px ){
+			font-size: 16px;
+		}
     
 }
 .fv__list {
@@ -300,14 +364,36 @@ const animation = animations.map((post) => {
 	width: 577px;
     display: flex;
     align-items: center;
+	
+
+	@media screen and ( max-width:768px ){
+			flex-direction: column;
+			border-radius: 20px;
+			background-color: #fff;
+			width: fit-content;
+			position: absolute;
+			left: 50%;
+			translate: -50%;
+			bottom: 20px;
+			display: contents;
+		}
 }
 .fv__item {
     flex-basis: 33%;
     text-align: center;
     border-right: 1px solid #5C5752;
+
+	@media screen and ( max-width:768px ){
+			flex-basis: 100%;
+			border-right: none;
+			border-bottom: 1px solid #5C5752;
+			padding-bottom: 8px;
+			padding-top: 16px;
+			
+		}
 }
 .fv__item:last-child {
-    border-right: none;
+    border-bottom: none;
 }
 .fv__list-copy,
 .fv__list-text {
@@ -332,6 +418,10 @@ const animation = animations.map((post) => {
 	display: flex;
 	align-items: center;
 	gap: 8px;
+
+	@media screen and ( max-width:992px ){
+     display: none;
+		}
 }
 .quolify__image {
 	width: 176px;
@@ -352,12 +442,22 @@ const animation = animations.map((post) => {
 .animation {
 	background-color: #fff;
 	padding-block: 70px 171.46px;
+
+	@media screen and ( max-width:768px ){
+		padding-block: 70px 117px;
+		}
+
+	
 }
 .block__grid {
 	margin-block: 63px 56px;
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
 	gap:20px;
+
+	@media screen and ( max-width:768px ){
+		padding-block: 24px 40px;
+		}
 
 }
 .modal-bg {
@@ -379,13 +479,14 @@ const animation = animations.map((post) => {
 }
 .animation {
 	background-image: var(--yellow);
-	background-repeat: no-repeat;
-	background-size: 100% 100%;
+	background-repeat: repeat-y;
+	background-size: contain;
+	
 }
 .faq {
 	background-image: var(--yellow);
-	background-repeat: no-repeat;
-	background-size: 100% 100%;
+	background-repeat: repeat-y;
+	background-size: contain;
 }
 .animation__title {
 	font-weight: 600;
@@ -402,14 +503,37 @@ const animation = animations.map((post) => {
 .service {
 	background-color: #FEF9EE;
 	padding-block: 70px 94px;
+
+	@media screen and ( max-width:768px ){
+		padding-block: 35px 47px;
+		}
 }
 .block__flex {
 	display: flex;
-	justify-content: space-between;
+	justify-content: center;
+	flex-wrap: wrap;
+	align-items: center;
 	gap: 40px;
+
+	@media screen and ( max-width:768px ){
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		}
 }
 .service__flex {
 	margin-top: 33px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 40px;
+
+	@media screen and ( max-width:992px ){
+			margin-top: 24px;
+			flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		}
 }
 .heading-center {
 	text-align: center;
@@ -418,12 +542,24 @@ const animation = animations.map((post) => {
 .flow {
 	padding-block: 70px;
 	background-color:#FEF9EE ;
+
+	@media screen and ( max-width:768px ){
+		padding-block: 35px 75px;
+		}
 }
 .blocks__flex {
 	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
 	gap: 24px;
 	align-items: center;
 	margin-top: 79px;
+
+	@media screen and ( max-width:768px ){
+		flex-direction: column;
+		justify-content: center;
+		margin-top: 34px;
+		}
 }
 .price {
 	padding-block: 70px 172.96px;
@@ -431,11 +567,21 @@ const animation = animations.map((post) => {
 }
 .price__flex {
 	margin-top: 40px;
+
+	@media screen and ( max-width:768px ){
+			margin-top: 20px;
+			gap: 68px;
+		}
 }
 .faq {
 	background-color: #fff;
 	padding-block: 32px 172px;
 	position: relative;
+
+	
+	@media screen and ( max-width:768px ){
+		padding-block: 75px 70px;
+		}
 }
 .column__flex {
 	display: flex;
@@ -443,13 +589,18 @@ const animation = animations.map((post) => {
 	margin-top: 36px;
 	gap:0px;
 	margin-bottom: 12px;
+
+	@media screen and ( max-width:768px ){
+		margin-top: 40px;
+		margin-bottom: 0;
+		}
 }
 .page-top {
 	width: 96px;
 	height: 96px;
 	position: fixed;
-	bottom: 172.9px;
-	right: 62.5px;
+	bottom: 42.9px;
+	right: 32.5px;
 	z-index: 100;
 	cursor: pointer;
 }

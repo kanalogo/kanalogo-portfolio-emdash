@@ -78,20 +78,24 @@ picture {
 .l-inner {
   max-width: calc($pc-inner-sum * 1px);
   width: 100%;
+  padding-inline: 40px;
   margin-inline: auto;
 
   @include mq(sp) {
     max-width: calc($sp-inner-sum * 1px);
+    padding-inline: 20px;
   }
 }
 
 .l-nallow-inner {
   max-width: calc($pc-narrow-inner-sum * 1px);
   width: 100%;
+  padding-inline: 40px;
   margin-inline: auto;
 
   @include mq(sp) {
     max-width: calc($sp-inner-sum * 1px);
+    padding-inline: 20px;
   }
 }
 
@@ -157,8 +161,8 @@ picture {
 .drawer__icon {
   position: fixed;
   z-index: 202;
-  top: 30px;
-  right: 46px;
+  top: 13px;
+  right: 11px;
   width: 80px;
   height: 80px;
   padding: 27px 27px;
@@ -168,7 +172,7 @@ picture {
   flex-direction: column;
   justify-content: space-between;
   cursor: pointer;
-  display: flex;
+  display: none;
 
   @include mq(sp) {
       display: flex;

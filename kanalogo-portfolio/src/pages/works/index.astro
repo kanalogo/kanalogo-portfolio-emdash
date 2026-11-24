@@ -1,5 +1,5 @@
 ---
-import { getEmDashCollection, getTermsForEntries } from "emdash";
+import { getEmDashCollection, getTermsForEntries, getTaxonomyTerms } from "emdash";
 import { Image } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
 import YellowBg from './../../../asetts/image/yellow-bg.png';
@@ -16,6 +16,21 @@ const {
 	limit: 10,
 	cursor,
 });
+
+const workCategories = await getTaxonomyTerms("cat", {
+  includeCounts: false,
+});
+
+const pageTitle = "制作実績一覧";
+const description =
+  "Webサイト制作の実績を掲載しています。WordPressやShopifyを使った制作事例をご覧いただけます。";
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
+
+if (cursor) {
+  canonicalUrl.searchParams.set("cursor", cursor);
+}
+
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
 // Single batched query for tags across every post, instead of calling
@@ -33,7 +48,12 @@ import Heading from './../../../components/Heading.astro';
 import Breadcrumb from "./../../../components/Breadrumb.astro";
 ---
 
-<Base title="制作実績一覧">
+<Base
+title={`${pageTitle}`}
+  pageTitle={pageTitle}
+  description={description}
+  canonical={canonicalUrl.href}
+  >
 	<section class="works">
 	<div class="l-inner">
 		<div class="breadcrumb__wrapper">
@@ -49,11 +69,14 @@ import Breadcrumb from "./../../../components/Breadrumb.astro";
 		<div class="side">
 			
 			<ul class="cat__list">
-				<li class="cat__item">Next.js</li><!-- /.cat__item -->
-				<li class="cat__item">HTML</li><!-- /.cat__item -->
-				<li class="cat__item">WordPress</li><!-- /.cat__item -->
-				<li class="cat__item">Shopify</li><!-- /.cat__item -->
-			</ul><!-- /.cat__list -->
+				{workCategories.map((category) => (
+				  <li class="cat__item">
+					<a href={`/works/category/${encodeURIComponent(category.slug)}/`}>
+					  {category.label}
+					</a>
+				  </li>
+				))}
+			  </ul>
 		</div><!-- /.side -->
 		<div class="main">
 	{
@@ -114,6 +137,10 @@ import Breadcrumb from "./../../../components/Breadrumb.astro";
 	background-image: var(--yellow);
 	background-repeat-y: repeat;
 	background-size: contain;
+
+	@media screen and ( max-width:768px ){
+		padding-block: 136.5px 108px;
+		}
 }
 
 	.contents {
@@ -121,9 +148,14 @@ import Breadcrumb from "./../../../components/Breadrumb.astro";
 		display: grid;
 		grid-template-columns: minmax(200px, auto) 1fr;
 		gap: 40px;
-		
-	}
-	.side {
+		padding-inline: 30px;
+
+		@media screen and ( max-width:768px ){
+			padding-inline: 20px;
+			grid-template-columns: 1fr;
+			gap:40px;
+			place-items: center;
+		}
 		
 	}
 
@@ -134,10 +166,16 @@ import Breadcrumb from "./../../../components/Breadrumb.astro";
 		padding-inline: 20px;
 		position: sticky;
 		top:30px;
+
+		@media screen and ( max-width:768px ){
+			gap:16px;
+		}
 	}
 	.cat__item {
-		display: block;
+		display: inline-block;
+		width: fit-content;
         min-width: 72px;
+		width: 160px;
         border-radius: 20px;
         border: 1px solid #4A4540;
         padding-block: 10px;
@@ -157,8 +195,12 @@ import Breadcrumb from "./../../../components/Breadrumb.astro";
 	}
 	.content__grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
 		gap: 40px;
+
+		@media screen and ( max-width:768px ){
+			grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+		}
 		
 	}
 	.content__grid li {
@@ -183,6 +225,10 @@ import Breadcrumb from "./../../../components/Breadrumb.astro";
         line-height: 1.4;
 		padding-block: 12px;
 		text-transform: uppercase;
+
+		@media screen and ( max-width:768px ){
+			font-size: 24px;
+		}
     }
 	.excerpt {
 		font-weight: 400;

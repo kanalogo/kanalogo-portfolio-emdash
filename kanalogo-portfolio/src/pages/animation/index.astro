@@ -1,5 +1,5 @@
 ---
-import { getEmDashCollection, getTermsForEntries } from "emdash";
+import { getEmDashCollection, getTermsForEntries, getTaxonomyTerms  } from "emdash";
 import { Image } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
 import YellowBg from './../../../asetts/image/yellow-bg.png';
@@ -17,15 +17,28 @@ const {
 	cursor,
 });
 
+const workCategories = await getTaxonomyTerms("ani_cat", {
+  includeCounts: false,
+});
+
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
 // Single batched query for tags across every post, instead of calling
 // getEntryTerms() per post (which would be N round-trips).
 const tagsByEntry = await getTermsForEntries(
-	"works",
+	"animation",
 	posts.map((p) => p.data.id),
-	"cat",
+	"ani_cat",
 );
+const pageTitle = "アニメーション一覧";
+const description =
+  "Webサイト制作のアニメーションを掲載しています。アニメーションの実装例をご覧いただけます。";
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
+
+if (cursor) {
+  canonicalUrl.searchParams.set("cursor", cursor);
+}
 const postsWithTags = posts.map((post) => {
   const movie = post.data.movie;
   const storageKey = movie?.meta?.storageKey;
@@ -48,7 +61,12 @@ import Heading from './../../../components/Heading.astro';
 import Breadcrumb from "./../../../components/Breadrumb.astro";
 ---
 
-<Base title="アニメーション一覧">
+<Base
+title={`${pageTitle}`}
+  pageTitle={pageTitle}
+  description={description}
+  canonical={canonicalUrl.href}
+  >
 	<section class="animation">
 	<div class="l-inner">
 		<div class="breadcrumb__wrapper">
@@ -64,11 +82,14 @@ import Breadcrumb from "./../../../components/Breadrumb.astro";
 		<div class="side">
 			
 			<ul class="cat__list">
-				<li class="cat__item">すべて</li><!-- /.cat__item -->
-				<li class="cat__item">スクロール</li><!-- /.cat__item -->
-				<li class="cat__item">文字</li><!-- /.cat__item -->
-				<li class="cat__item">スライダー</li><!-- /.cat__item -->
-			</ul><!-- /.cat__list -->
+				{workCategories.map((category) => (
+				  <li class="cat__item">
+					<a href={`/animation/category/${encodeURIComponent(category.slug)}/`}>
+					  {category.label}
+					</a>
+				  </li>
+				))}
+			  </ul>
 		</div><!-- /.side -->
 		<div class="main">
 	{
@@ -122,6 +143,9 @@ import Breadcrumb from "./../../../components/Breadrumb.astro";
         background-image: var(--yellow);
 	background-repeat-y: repeat;
 	background-size: contain;
+	@media screen and ( max-width:768px ){
+		padding-block: 136.5px 108px;
+		}
 	}
 
 
@@ -130,9 +154,14 @@ import Breadcrumb from "./../../../components/Breadrumb.astro";
 		display: grid;
 		grid-template-columns: minmax(200px, auto) 1fr;
 		gap: 40px;
-		
-	}
-	.side {
+		padding-inline: 30px;
+
+		@media screen and ( max-width:768px ){
+			padding-inline: 20px;
+			grid-template-columns: 1fr;
+			gap:40px;
+			place-items: center;
+		}
 		
 	}
 
@@ -143,6 +172,10 @@ import Breadcrumb from "./../../../components/Breadrumb.astro";
 		padding-inline: 20px;
 		position: sticky;
 		top:30px;
+
+		@media screen and ( max-width:768px ){
+			gap:16px;
+		}
 	}
 	.cat__item {
 		display: block;
@@ -167,7 +200,11 @@ import Breadcrumb from "./../../../components/Breadrumb.astro";
 	.content__grid {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-		gap: 40px;
+		gap: 20px;
+
+		@media screen and ( max-width:768px ){
+			grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+		}
 	}
 	.image__block {
         width: 100%;
@@ -181,8 +218,8 @@ import Breadcrumb from "./../../../components/Breadrumb.astro";
         object-position: center center;
     }
     .title {
-        font-weight: 600;
-        font-size: 18px;
+        font-weight: 400;
+        font-size: 22px;
         line-height: 1.4;
         text-align: center;
 		padding-block: 12px;

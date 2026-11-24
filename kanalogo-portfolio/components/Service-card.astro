@@ -18,13 +18,18 @@ const { title,image,text,copy1,copy2 } = Astro.props;
 
 <style>
     .card {
-        margin-top: 20px;
         border-radius: 20px;
         min-width: 480px;
         width: 480px;
         height: auto;
         background-color: #fff;
         overflow: hidden;
+
+        @media screen and ( max-width:768px ){
+		width: 100%;
+        max-width: 430px;
+        min-width: unset;
+		}
     }
     .card__top {
         padding-bottom: 9px;
@@ -35,6 +40,11 @@ const { title,image,text,copy1,copy2 } = Astro.props;
         display: flex;
         flex-direction: column;
         justify-content: flex-end;
+
+        @media screen and ( max-width:768px ){
+            min-height: 323px;
+            height: 323px;
+		}
         
     }
     .card__bottom {
@@ -44,6 +54,13 @@ const { title,image,text,copy1,copy2 } = Astro.props;
         flex-direction: column;
         align-items: center;
         gap: 24px;
+
+        @media screen and ( max-width:768px ){
+            padding-block: 15px;
+            padding-inline: 24px;
+		}
+
+        
     }
     .image__block {
         width: 480px;
@@ -54,6 +71,12 @@ const { title,image,text,copy1,copy2 } = Astro.props;
         left: 50%;
         translate: -50%;
         z-index: 2;
+
+        @media screen and ( max-width:768px ){
+            width: 100%;
+		}
+
+        
     }
     .image {
         width: 100%;
@@ -76,11 +99,20 @@ const { title,image,text,copy1,copy2 } = Astro.props;
         letter-spacing: 0.016em;
         padding: 5px 10px;
         background-color: #fff;
+
+        @media screen and ( max-width:768px ){
+            font-size: 22px;
+          
+		}
     }
     .title {
         font-weight: 600;
         font-size: 32px;
         line-height: 1.4;
+
+        @media screen and ( max-width:768px ){
+            font-size: 22px;
+		}
     }
    
     .description {
@@ -89,6 +121,11 @@ const { title,image,text,copy1,copy2 } = Astro.props;
         line-height: 1.8;
         letter-spacing: 0.016em;
         padding-block: 32px;
+
+        @media screen and ( max-width:768px ){
+            font-size: 14px;
+            padding-block: 24px;
+		}
     }
 
 </style>

@@ -37,11 +37,22 @@ const seo = getSeoMeta(post, {
 	path: Astro.url.pathname.replace(/\/$/, ""),
 });
 
+const thumbMovie = post.data.thumb_movie;
+const storageKey = thumbMovie?.meta?.storageKey;
+
+const thumbMovieUrl =
+  typeof storageKey === "string"
+    ? Astro.locals.emdash?.getPublicMediaUrl?.(storageKey)
+    : thumbMovie?.provider === "external"
+      ? thumbMovie.src
+      : thumbMovie?.url;
+
 // Taxonomy terms are already hydrated onto the entry by getEmDashEntry.
 const tags = post.data.terms?.tag ?? [];
 const categories = post.data.terms?.category ?? [];
 const descriptions = post.data.descriptions ?? [];
 const thumbnails = post.data.thumbnails ?? [];
+
 ---
 
 <Base
@@ -85,17 +96,19 @@ items={[
 			<div class="thumb__1">
 				<Image image={thumb.second_image}/>
 			</div>
-			<div class="thumb__1 thumb__movie">
-				{
-					post.data.featured_image && (
-						<div {...post.edit.featured_image}>
-							<Image image={post.data.featured_image} />
-						</div>
-					)
-				}
-			
-			</div>
-				))}
+			))}
+			{thumbMovieUrl && (
+				<div class="thumb__1 thumb__movie" {...post.edit.thumb_movie}>
+				  <video
+					src={thumbMovieUrl}
+					autoplay
+					muted
+					loop
+					playsinline
+				  ></video>
+				</div>
+			  )}
+				
 		</div>
 		</div>
 		<div class="description__block">
@@ -176,16 +189,26 @@ items={[
 	background-repeat-y: repeat;
 	background-size: contain;
 	padding-block: 108px 64px;
+
+	@media screen and ( max-width:768px ){
+		padding-block: 208px 75px;
+		}
 }
 	.post__contents {
 		
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
 		gap: 35px;
+
+		@media screen and ( max-width:768px ){
+			grid-template-columns: 1fr;
+      
+		}
 
 	}
 
 	.main__thumb {
+		max-width: 100%;
 		width: 100%;
 		aspect-ratio: 1;
 
@@ -195,14 +218,34 @@ items={[
 		grid-template-columns: repeat(3, 1fr);
 		gap: 47px;
 		margin-top: -50px;
+
+		@media screen and ( max-width:768px ){
+			gap: 24px;
+		}
+	}
+	.main__thumb img,
+	.thumb__1 img {
+		max-width: 100%;
+		width: 100%;
+		height: auto;
 	}
 	.thumb__1 {
+		max-width: 100%;
 		width: 100%;
 		aspect-ratio: 1;
 		cursor: pointer;
 	}
+	.thumb__1 video {
+		width: 100%;
+		height: 100%;
+		display: block;
+	}
 	.description__block {
 		padding-top: 47px;
+
+		@media screen and ( max-width:768px ){
+			padding-top: 24px;
+		}
 
 	}
 	.desc__list {
@@ -210,6 +253,13 @@ items={[
 		display: flex;
 		align-items: center;
 		gap:21px;
+
+		@media screen and ( max-width:768px ){
+			gap: 18px;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0;
+		}
 
 	}
 	.desc__title p,
@@ -229,11 +279,19 @@ items={[
 		border: 1px solid #5C5752;
 		width: 172px;
 		text-align: center;
+
+		@media screen and ( max-width:768px ){
+			width: 100%;
+		}
 		
 	}
 	.desc__content {
 		width: calc(100% - 172px - 21px);
 		border-bottom: 1px solid #5C5752;
+
+		@media screen and ( max-width:768px ){
+			width: 100%;
+		}
 	}
 	.desc__content ,
 	.desc__content a{
@@ -250,11 +308,19 @@ items={[
 		display: flex;
 		flex-direction: column;
 		gap: 60px;
+
+		@media screen and ( max-width:768px ){
+			gap: 30px;
+		}
 	}
 	h2 {
 		font-size: 36px;
 		font-weight: 700;
 		line-height: 1.6;
+
+		@media screen and ( max-width:768px ){
+			font-size: 24px;
+		}
 		
 	}
 	h3 {
@@ -262,6 +328,10 @@ items={[
 		font-weight: 700;
 		line-height: 1.6;
 		letter-spacing: 0.016em;	
+
+		@media screen and ( max-width:768px ){
+			font-size: 20px;
+		}
 	}
 	.excerpt__block {
 		display: flex;

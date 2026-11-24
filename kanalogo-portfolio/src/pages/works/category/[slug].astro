@@ -1,43 +1,69 @@
 ---
 import {
-	getTaxonomyTermsWithCacheHint,
-	getEmDashCollection,
-	decodeSlug,
+  decodeSlug,
+  getEmDashCollection,
+  getTaxonomyTermsWithCacheHint,
 } from "emdash";
 import { Image } from "emdash/ui";
-import Base from "../../layouts/Base.astro";
+import Base from "./../../../layouts/Base.astro";
+
+export const prerender = false;
 
 const slug = decodeSlug(Astro.params.slug);
-const termsResult = await getTaxonomyTermsWithCacheHint("category", {
-	includeCounts: false,
-});
-const term = slug ? termsResult.data.find((item) => item.slug === slug) : null;
+if (!slug) return Astro.rewrite("/404");
 
-if (!term) {
-	return Astro.rewrite("/404");
+const termsResult = await getTaxonomyTermsWithCacheHint("cat", {
+  includeCounts: false,
+});
+
+type CategoryTerm = (typeof termsResult.data)[number];
+
+function flattenCategories(terms: CategoryTerm[]): CategoryTerm[] {
+  return terms.flatMap((item) => [
+    item,
+    ...flattenCategories(item.children ?? []),
+  ]);
 }
+
+const categories = flattenCategories(termsResult.data);
+const term = categories.find((item) => item.slug === slug);
+if (!term) return Astro.rewrite("/404");
 
 const cursor = Astro.url.searchParams.get("cursor") || undefined;
+
 const {
-	entries: posts,
-	cacheHint,
-	nextCursor,
+  entries: posts,
+  cacheHint,
+  nextCursor,
+  error,
 } = await getEmDashCollection("works", {
-	where: { category: term.slug },
-	orderBy: { published_at: "desc" },
-	limit: 10,
-	cursor,
+  status: "published",
+  where: { cat: term.slug },
+  orderBy: { published_at: "desc" },
+  limit: 10,
+  cursor,
 });
-if (Astro.cache?.enabled) {
-	Astro.cache.set(termsResult.cacheHint);
-	Astro.cache.set(cacheHint);
+
+if (error) {
+  console.error(error);
+  return new Response("制作実績を読み込めませんでした。", { status: 500 });
 }
-import YellowBg from './../../../asetts/image/yellow-bg.png';
-import GreenBg from './../../../asetts/image/green-bg.png';
-import BlueBg from './../../../asetts/image/blue-bg.png';
-import PageBottom from './../../layouts/Page-bottom.astro';
-import Heading from './../../../components/Heading.astro';
-import Breadcrumb from "./../../../components/Breadrumb.astro";
+
+if (Astro.cache?.enabled) {
+  Astro.cache.set(termsResult.cacheHint);
+  Astro.cache.set(cacheHint);
+}
+
+const categoryUrl = (slug: string) =>
+  `/works/category/${encodeURIComponent(slug)}/`;
+
+const currentCategoryUrl = categoryUrl(term.slug);
+import YellowBg from './../../../../asetts/image/yellow-bg.png';
+import GreenBg from './../../../../asetts/image/green-bg.png';
+import BlueBg from './../../../../asetts/image/blue-bg.png';
+import PageBottom from './../../../layouts/Page-bottom.astro';
+import Heading from './../../../../components/Heading.astro';
+import Breadcrumb from "./../../../../components/Breadrumb.astro";
 ---
 
 <Base title={`${term.label} posts`} description={`Posts in ${term.label}`}>
@@ -52,16 +78,22 @@ import Breadcrumb from "./../../../components/Breadrumb.astro";
 	  ]}
 	/>
 	</div><!-- /.breadcrumb__wrapper -->
-		<Heading title="cat" subTitle={term.label} />
+		<Heading title={term.label} subTitle={term.label} />
 		<div class="contents">
 			<div class="side">
 				
 				<ul class="cat__list">
-					<li class="cat__item">Next.js</li><!-- /.cat__item -->
-					<li class="cat__item">HTML</li><!-- /.cat__item -->
-					<li class="cat__item">WordPress</li><!-- /.cat__item -->
-					<li class="cat__item">Shopify</li><!-- /.cat__item -->
-				</ul><!-- /.cat__list -->
+					{categories.map((category) => (
+					  <li class="cat__item">
+						<a
+						  href={categoryUrl(category.slug)}
+						  aria-current={category.slug === term.slug ? "page" : undefined}
+						>
+						  {category.label}
+						</a>
+					  </li>
+					))}
+				  </ul>
 			</div><!-- /.side -->
 			<div class="main">
 		{
@@ -70,24 +102,41 @@ import Breadcrumb from "./../../../components/Breadrumb.astro";
 			) : (
 				<ul class="content__grid">
 					
-					{posts.map(({ post, tags }) => (
-						<li class="">
-							<a href={`/works/${post.id}`}>
-								{post.data.featured_image && (
-									<div {...post.edit.featured_image} class="image__block"><Image image={post.data.featured_image}/></div>
-								)}
-								<h2 {...post.edit.title} class="title">{post.data.title}</h2>
-							</a>
-							{post.data.excerpt && <p {...post.edit.excerpt} class="excerpt">{post.data.excerpt}</p>}
-							{tags.length > 0 && (
-								<div>
-									{tags.map((t) => (
-										<a href={`/tag/${t.slug}`} class="category__link">{t.label}</a>
-									))}
-								</div>
-							)}
-						</li>
-					))}
+					{posts.map((post) => {
+  const postCategories = post.data.terms?.cat?? [];
+
+  return (
+    <li>
+      <a href={`/works/${post.id}`}>
+        {post.data.featured_image && (
+          <div {...post.edit.featured_image} class="image__block">
+            <Image image={post.data.featured_image} />
+          </div>
+        )}
+
+        <h2 {...post.edit.title} class="title">
+          {post.data.title}
+        </h2>
+      </a>
+
+      {post.data.excerpt && (
+        <p {...post.edit.excerpt} class="excerpt">
+          {post.data.excerpt}
+        </p>
+      )}
+
+      {postCategories.length > 0 && (
+        <div>
+          {postCategories.map((category) => (
+            <a href={categoryUrl(category.slug)} class="category__link">
+              {category.label}
+            </a>
+          ))}
+        </div>
+      )}
+    </li>
+  );
+})}
 				</ul>
 			)
 		}
@@ -122,6 +171,10 @@ import Breadcrumb from "./../../../components/Breadrumb.astro";
 		background-image: var(--yellow);
 		background-repeat-y: repeat;
 		background-size: contain;
+
+		@media screen and ( max-width:768px ){
+		padding-block: 136.5px 108px;
+		}
 	}
 	
 		.contents {
@@ -129,9 +182,13 @@ import Breadcrumb from "./../../../components/Breadrumb.astro";
 			display: grid;
 			grid-template-columns: minmax(200px, auto) 1fr;
 			gap: 40px;
-			
+
+			@media screen and ( max-width:768px ){
+			padding-inline: 20px;
+			grid-template-columns: 1fr;
+			gap:40px;
+			place-items: center;
 		}
-		.side {
 			
 		}
 	
@@ -142,6 +199,10 @@ import Breadcrumb from "./../../../components/Breadrumb.astro";
 			padding-inline: 20px;
 			position: sticky;
 			top:30px;
+
+			@media screen and ( max-width:768px ){
+			gap:16px;
+		}
 		}
 		.cat__item {
 			display: block;
@@ -167,6 +228,10 @@ import Breadcrumb from "./../../../components/Breadrumb.astro";
 			display: grid;
 			grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
 			gap: 40px;
+
+			@media screen and ( max-width:768px ){
+			grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+		}
 			
 		}
 		.content__grid li {
@@ -191,6 +256,10 @@ import Breadcrumb from "./../../../components/Breadrumb.astro";
 			line-height: 1.4;
 			padding-block: 12px;
 			text-transform: uppercase;
+
+			@media screen and ( max-width:768px ){
+			font-size: 24px;
+		}
 		}
 		.excerpt {
 			font-weight: 400;

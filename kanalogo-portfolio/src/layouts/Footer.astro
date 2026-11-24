@@ -9,7 +9,8 @@ const { siteTitle, siteTagline, siteLogo } = resolveStarterSiteIdentity(
 	settingsResult.data,
 );
 const menu = menuResult.data;
-import HeaderLogo from './../../asetts/image/logo.png';
+import "@fortawesome/fontawesome-free/css/fontawesome.css";
+import "@fortawesome/fontawesome-free/css/solid.css";
 ---
 
 <footer class="footer">
@@ -32,9 +33,9 @@ import HeaderLogo from './../../asetts/image/logo.png';
                 }
             </a></div>
             <ul class="footter__sns">
-            <li><a href="">X</a></li>
-            <li><a href="">Instagram</a></li>
-            <li><a href="">Linkdin</a></li>
+            <li><a href=""><i class="fa-brands fa-x-twitter" style="color: rgb(255, 255, 255);"></i></a></li>
+            <li><a href=""><i class="fa-brands fa-instagram" style="color: rgb(255, 255, 255);"></i></a></li>
+            <li><a href=""><i class="fa-brands fa-linkedin" style="color: rgb(255, 255, 255);"></i></a></li>
             </ul>
         </div>
         <div class="footer__right">
@@ -65,6 +66,10 @@ import HeaderLogo from './../../asetts/image/logo.png';
         background-color: #A98270;
         padding-block: 30px 16px;
         color: #fff;
+
+        @media screen and ( max-width:768px ){
+            padding-block: 24px 16px;
+		    }
     }
     .footer__logo {
         font-family: "Montserrat", sans-serif;
@@ -75,16 +80,41 @@ import HeaderLogo from './../../asetts/image/logo.png';
     .footer__block {
         display: flex;
         align-items: center;
+        flex-wrap: wrap;
+        
+
+        @media screen and ( max-width:768px ){
+	      flex-direction: column;
+          gap: 33px;
+          padding-bottom: 57px;
+		    }
 
     }
     .footer__left {
         flex-basis: 50%;
+
+        @media screen and ( max-width:768px ){
+	   flex-basis: 100%;
+		    }
     }
     .footter__sns {
         margin-top: 16px;
         display: flex;
+        justify-content: center;
         gap: 18.99px;
         font-weight: 900;
+    }
+
+    .footter__sns li i {
+        font-size: 44px;
+        font-weight: 700;
+        transition: opacity 0.3s ease;
+
+        @media (hover: hover) {
+    &:hover {
+       opacity: 0.7;
+    }
+  }
     }
     .footer__right {
         flex-basis: 50%;
@@ -92,6 +122,10 @@ import HeaderLogo from './../../asetts/image/logo.png';
     .footer__navi {
         display: flex;
         flex-direction: column;
+
+        @media screen and ( max-width:768px ){
+	   align-items: flex-start;
+		    }
     }
     .footer__navi a {
         font-size: 24px;
@@ -100,6 +134,7 @@ import HeaderLogo from './../../asetts/image/logo.png';
         display: inline-block;
         width: fit-content;
         position: relative;
+
 
         @media (hover: hover) {
     &:hover {

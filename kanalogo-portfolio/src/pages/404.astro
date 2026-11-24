@@ -4,8 +4,11 @@ import Base from "../layouts/Base.astro";
 import FaqImage from './../../asetts/image/faq-image1.png';
 import PageBottom from './../layouts/Page-bottom.astro';
 import Breadcrumb from "./../../components/Breadrumb.astro";
+Astro.response.status = 404;
+
+const title = "ページが見つかりません";
 ---
-<Base title="ページが見つかりません">
+<Base title={title} pageTitle={title}>
 <section class="not-found">
     <div class="l-inner">
 		<div class="breadcrumb__wrapper">
@@ -35,6 +38,11 @@ import Breadcrumb from "./../../components/Breadrumb.astro";
 </Base>
 
 <style>
+	.not-found {
+		@media screen and ( max-width:768px ){
+			padding-top: 100px;
+		}
+	}
 	.breadcrumb__wrapper {
 	display: flex;
 	justify-content: flex-end;

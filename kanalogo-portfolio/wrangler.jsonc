@@ -22,4 +22,7 @@
 	"triggers": {
 		"crons": ["* * * * *"],
 	},
+	"worker_loaders": [
+  { "binding": "LOADER" }
+],
 }

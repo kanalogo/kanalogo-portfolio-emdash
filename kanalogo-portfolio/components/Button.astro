@@ -23,6 +23,12 @@ const { title,url } = Astro.props;
         position: relative;
         transition: color 0.3s 0.2s ease,border-color 0.3s 0.2s ease;
 
+        @media screen and ( max-width:768px ){
+	        width: 80%;
+            max-width: 345px;
+            padding-block: 34px;
+		}
+
         @media (hover: hover) {
     &:hover {
         color: #C0D598;
@@ -54,6 +60,10 @@ const { title,url } = Astro.props;
         margin-left: -63px;
         position: relative;
 
+        @media screen and ( max-width:768px ){
+	        font-size: 20px;
+		}
+
         &::before {
             content: "";
             width: 63.81px;
@@ -64,6 +74,10 @@ const { title,url } = Astro.props;
             top: 50%;
             translate: 0 -50%;
             right: 38px;
+
+            @media screen and ( max-width:768px ){
+	        right: 16px;
+		    }
         }
         &::after {
             content: "";
@@ -76,6 +90,10 @@ const { title,url } = Astro.props;
             top: 50%;
             right: 62px;
             translate: 0 -50%;
+
+            @media screen and ( max-width:768px ){
+	        right: 40px;
+		    }
             
         }
     }

@@ -146,22 +146,26 @@ picture {
 .l-inner {
   max-width: 1280px;
   width: 100%;
+  padding-inline: 40px;
   margin-inline: auto;
 }
 @media screen and (max-width: 767px) {
   .l-inner {
-    max-width: 394px;
+    max-width: 496px;
+    padding-inline: 20px;
   }
 }
 
 .l-nallow-inner {
   max-width: 880px;
   width: 100%;
+  padding-inline: 40px;
   margin-inline: auto;
 }
 @media screen and (max-width: 767px) {
   .l-nallow-inner {
-    max-width: 394px;
+    max-width: 496px;
+    padding-inline: 20px;
   }
 }
 
@@ -216,8 +220,8 @@ picture {
 .drawer__icon {
   position: fixed;
   z-index: 202;
-  top: 30px;
-  right: 46px;
+  top: 13px;
+  right: 11px;
   width: 80px;
   height: 80px;
   padding: 27px 27px;
@@ -227,7 +231,7 @@ picture {
   flex-direction: column;
   justify-content: space-between;
   cursor: pointer;
-  display: flex;
+  display: none;
 }
 @media screen and (max-width: 767px) {
   .drawer__icon {

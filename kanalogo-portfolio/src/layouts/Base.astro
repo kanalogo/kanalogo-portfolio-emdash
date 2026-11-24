@@ -8,6 +8,9 @@ import Footer from './../layouts/Footer.astro';
 import X from './../../asetts/image/x.png';
 import "../../scss/style.css";
 import Drawer from './../../components/Modal.astro';
+import "@fortawesome/fontawesome-free/css/fontawesome.css";
+import "@fortawesome/fontawesome-free/css/solid.css";
+import "@fortawesome/fontawesome-free/css/brands.css";
 
 interface Props {
 	title: string;
@@ -129,11 +132,24 @@ const pageCtx = createPublicPageContext({
 	padding-block: 20px;
 	padding-inline: 17px 30.25px;
 	background: #A98270;
+
+	@media screen and ( max-width:768px ){
+			background-color: rgba(255, 255, 255, 0.7);
+			padding-block: 40px;
+			position: fixed;
+			top: 0;
+			left: 0px;
+			right:0;
+			z-index: 100;
+			backdrop-filter: blur(8px);
+		}
 }
 .inner {
 	max-width: 1440px;
 	margin-inline: auto;
 	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
 	align-items: center;
 	justify-content: space-between;
 }
@@ -144,6 +160,10 @@ const pageCtx = createPublicPageContext({
         line-height: 1.4;
 		color: #fff;
 		transition: opacity 0.3s ease;
+
+		@media screen and ( max-width:768px ){
+			color: #A98270;
+		}
 
 	@media (hover: hover) {
     &:hover {
@@ -159,6 +179,10 @@ const pageCtx = createPublicPageContext({
 .navigation {
 	background-color: #fff;
 	border-radius: 30px;
+
+	@media screen and ( max-width:768px ){
+			display: none;
+		}
 
 }
 .navigation a {
@@ -177,6 +201,10 @@ const pageCtx = createPublicPageContext({
 .contact__btn {
 	background-color: #fff;
 	border-radius: 30px;
+
+	@media screen and ( max-width:768px ){
+			display: none;
+		}
 }
 .contact__btn a {
 	font-size: 20px;
