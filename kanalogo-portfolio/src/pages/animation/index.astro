@@ -99,13 +99,13 @@ title={`${pageTitle}`}
 			<ul class="content__grid">
 				
 				{postsWithTags.map(({ post, movieUrl }) => (
-					<li class="">
-						<a href={`/posts/${post.id}`}>
+					<li class="animated__fadeIn ">
+						<div >
 							{movieUrl && (
 								<div {...post.edit.movie} class="image__block"><video src={movieUrl} autoplay muted loop playsinline></video></div>
 							)}
 							<h2 {...post.edit.title} class="title">{post.data.title}</h2>
-						</a>
+						</div>
 					</li>
 				))}
 			</ul>
@@ -140,7 +140,7 @@ title={`${pageTitle}`}
 
 	.animation {
 		padding-block: 98px;
-        background-image: var(--yellow);
+        background-image: var(--animation-bg, var(--yellow));
 	background-repeat-y: repeat;
 	background-size: contain;
 	@media screen and ( max-width:768px ){
@@ -269,4 +269,45 @@ title={`${pageTitle}`}
     .pagination__item + a {
         margin-left: 28px;
     }
+	.animated__fadeIn {
+		
+			opacity: 0;
+			translate: 0 40px;
+			transition: opacity 0.3s ease, translate 0.3s ease;
+			}
+	
+				.animated__fadeIn.js-show {
+				opacity: 1;
+				translate: 0 0;
+			}
 </style>
+
+
+
+<script>
+
+const animation = document.querySelector<HTMLElement>(".animation");
+  const backgrounds = ["--yellow", "--blue", "--green"];
+
+  if (animation) {
+    const index = Math.floor(Math.random() * backgrounds.length);
+    animation.style.setProperty("--animation-bg", `var(${backgrounds[index]})`);
+  }
+
+  function showCardsInOrder() {
+    const timeDelay = 250;
+    const cards = document.querySelectorAll(".animated__fadeIn");
+
+    cards.forEach((card, index) => {
+      window.setTimeout(() => {
+        card.classList.add("js-show");
+      }, index * timeDelay);
+    });
+  }
+
+  if (document.readyState === "complete") {
+    showCardsInOrder();
+  } else {
+    window.addEventListener("load", showCardsInOrder, { once: true });
+  }
+</script>

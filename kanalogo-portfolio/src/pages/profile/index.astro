@@ -343,7 +343,7 @@ image={seo.ogImage}
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		background-image: var(--yellow);
+		background-image: var(--profile-bg, var(--yellow));
 	background-repeat-y: repeat;
 	background-size: contain;
 
@@ -532,3 +532,15 @@ image={seo.ogImage}
 	}
 	
 </style>
+
+<script>
+ 
+	const profile = document.querySelector<HTMLElement>(".communication");
+	const backgrounds = ["--yellow", "--blue", "--green"];
+  
+	if (profile) {
+	  const index = Math.floor(Math.random() * backgrounds.length);
+	  profile.style.setProperty("--profile-bg", `var(${backgrounds[index]})`);
+	}
+  
+  </script>

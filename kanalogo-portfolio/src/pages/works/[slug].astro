@@ -78,39 +78,58 @@ items={[
 
 	
 	<article class="main__content">
-		<div class="thumb__block">
-		<div class="main__thumb">
-			{
-				post.data.featured_image && (
+		<div data-thumb-gallery class="thumb__block">
+			<div class="main__thumb">
+				<div data-main-default>
+				  {post.data.featured_image && (
 					<div {...post.edit.featured_image}>
-						<Image image={post.data.featured_image} />
+					  <Image image={post.data.featured_image} />
 					</div>
-				)
-			}
-		</div>
-		<div class="child__thumb">
-			{thumbnails.map((thumb) => (
-			<div class="thumb__1">
-					<Image image={thumb.first_image}/>
-			</div>
-			<div class="thumb__1">
-				<Image image={thumb.second_image}/>
-			</div>
-			))}
-			{thumbMovieUrl && (
+				  )}
+				</div>
+			  
+				<div data-main-preview hidden></div>
+			  
+				{thumbMovieUrl && (
+				  <div data-main-video hidden>
+					<video
+					  src={thumbMovieUrl}
+					  preload="metadata"
+					  muted
+					  loop
+					  playsinline
+					></video>
+				  </div>
+				)}
+			  </div>
+		  
+			<div class="child__thumb">
+			  {thumbnails
+				.flatMap((thumb) => [thumb.first_image, thumb.second_image])
+				.map((image, index) =>
+				  image && (
+					<button
+					  type="button"
+					  class="thumb__1"
+					  data-thumb-button
+					  aria-label={`サムネイル ${index + 1} をメインに表示`}
+					>
+					  <Image image={image} alt="" />
+		  
+					  <template>
+						<Image image={image} />
+					  </template>
+					</button>
+				  )
+				)}
+		  
+			  {thumbMovieUrl && (
 				<div class="thumb__1 thumb__movie" {...post.edit.thumb_movie}>
-				  <video
-					src={thumbMovieUrl}
-					autoplay
-					muted
-					loop
-					playsinline
-				  ></video>
+				  <video src={thumbMovieUrl} preload="metadata" muted loop playsinline></video>
 				</div>
 			  )}
-				
-		</div>
-		</div>
+			</div>
+		  </div>
 		<div class="description__block">
 			{descriptions.map((desc) => (
 			<dl class="desc__list">
@@ -185,7 +204,7 @@ items={[
 	margin-bottom: 40px;
 }
 .work-single {
-	background-image: var(--yellow);
+	background-image: var(--works-bg, var(--yellow));
 	background-repeat-y: repeat;
 	background-size: contain;
 	padding-block: 108px 64px;
@@ -206,6 +225,9 @@ items={[
 		}
 
 	}
+	.thumb__1 {
+		cursor: pointer;
+	}
 
 	.main__thumb {
 		max-width: 100%;
@@ -217,29 +239,68 @@ items={[
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
 		gap: 47px;
-		margin-top: -50px;
+		margin-top: 20px;
+		position: relative;
+		z-index: 1;
 
 		@media screen and ( max-width:768px ){
 			gap: 24px;
 		}
 	}
-	.main__thumb img,
-	.thumb__1 img {
-		max-width: 100%;
-		width: 100%;
-		height: auto;
-	}
-	.thumb__1 {
-		max-width: 100%;
-		width: 100%;
-		aspect-ratio: 1;
-		cursor: pointer;
-	}
-	.thumb__1 video {
-		width: 100%;
-		height: 100%;
-		display: block;
-	}
+	.main__thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.main__thumb > [data-main-default],
+.main__thumb > [data-main-preview],
+.main__thumb > [data-main-video] {
+  position: absolute;
+  inset: 0;
+}
+
+.main__thumb > [hidden] {
+  display: none;
+}
+
+.main__thumb [data-main-default] > div,
+.main__thumb :global(picture),
+.main__thumb :global(img),
+.main__thumb video {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.main__thumb :global(img),
+.main__thumb video {
+  object-fit: contain;
+}
+
+.child__thumb .thumb__1 {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+.child__thumb .thumb__1 :global(img),
+.child__thumb .thumb__1 video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 	.description__block {
 		padding-top: 47px;
 
@@ -365,4 +426,122 @@ items={[
 		text-decoration: underline;
 	}
 
+	.main__thumb [data-main-video] > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+	
+.main__thumb [data-main-video] > video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: block;
+  width: var(--video-preview-width, 100%);
+  height: var(--video-preview-height, 100%);
+  object-fit: cover;
+}
+
 </style>
+
+<script>
+	const works = document.querySelector<HTMLElement>(".work-single");
+  const backgrounds = ["--yellow", "--blue", "--green"];
+
+  if (works) {
+    const index = Math.floor(Math.random() * backgrounds.length);
+    works.style.setProperty("--works-bg", `var(${backgrounds[index]})`);
+  }
+
+	document.querySelectorAll("[data-thumb-gallery]").forEach((gallery) => {
+	  const mainDefault = gallery.querySelector<HTMLElement>("[data-main-default]");
+	  const mainPreview = gallery.querySelector<HTMLElement>("[data-main-preview]");
+	  const mainVideo = gallery.querySelector<HTMLElement>("[data-main-video]");
+	  const video = mainVideo?.querySelector("video");
+  
+	  if (!mainDefault || !mainPreview) return;
+  
+	  type Preview = HTMLTemplateElement | "video" | null;
+  
+	  let selected: Preview = null;
+	  let displayed: Preview = null;
+  
+	  const showPreview = (preview: Preview) => {
+		if (preview === displayed) return;
+  
+		mainDefault.hidden = preview !== null;
+		mainPreview.hidden = !(preview instanceof HTMLTemplateElement);
+  
+		if (preview instanceof HTMLTemplateElement) {
+		  mainPreview.replaceChildren(preview.content.cloneNode(true));
+		}
+  
+		if (mainVideo) {
+		  mainVideo.hidden = preview !== "video";
+		  if (mainVideo.hidden) video?.pause();
+		}
+  
+		displayed = preview;
+	  };
+  
+	  const bindThumbnail = (thumb: HTMLElement, preview: Preview) => {
+		thumb.addEventListener("pointerenter", (event) => {
+		  if (event.pointerType === "mouse") showPreview(preview);
+		});
+  
+		thumb.addEventListener("pointerleave", (event) => {
+		  if (event.pointerType === "mouse") showPreview(selected);
+		});
+  
+		thumb.addEventListener("click", async () => {
+  selected = preview;
+  showPreview(preview);
+
+  if (preview !== "video" || !video) return;
+
+  if (!video.paused) {
+    video.pause();
+    return;
+  }
+
+  try {
+    await video.play();
+  } catch (error) {
+    console.error("動画を再生できませんでした", error);
+  }
+});
+	  };
+  
+	  gallery.querySelectorAll<HTMLElement>("[data-thumb-button]").forEach((thumb) => {
+		const template = thumb.querySelector("template");
+		if (template) bindThumbnail(thumb, template);
+	  });
+  
+	  const movieThumb = gallery.querySelector<HTMLElement>(".thumb__movie");
+	  if (movieThumb && video) bindThumbnail(movieThumb, "video");
+	});
+	if (preview === "video" && mainVideo) {
+  const imageArea = displayed instanceof HTMLTemplateElement
+    ? mainPreview
+    : mainDefault;
+
+  const image = imageArea.querySelector("img");
+
+  if (image?.naturalWidth && image.naturalHeight) {
+    const ratio = image.naturalWidth / image.naturalHeight;
+
+    mainVideo.style.setProperty(
+      "--video-preview-width",
+      `${Math.min(1, ratio) * 100}%`
+    );
+
+    mainVideo.style.setProperty(
+      "--video-preview-height",
+      `${Math.min(1, 1 / ratio) * 100}%`
+    );
+  }
+}
+  </script>

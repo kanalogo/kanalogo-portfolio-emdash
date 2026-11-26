@@ -3,7 +3,8 @@ const { title,price,category,list1,list2,list3,list4,dataId } = Astro.props;
 import CheckImage from './../asetts/image/check-icon.svg';
 ---
 
-<div class="card" >
+<div class="card-shadow">
+<div class="card animated__clipView" >
     <div class="card__inner">
         <div class="card__top">
             <p class="category">{category}</p>
@@ -21,15 +22,20 @@ import CheckImage from './../asetts/image/check-icon.svg';
     </div><!-- / -->
 </div><!-- /.card__inner -->
 </div><!-- /.card -->
+</div>
 
 
 <style define:vars={{
     checkmark: `url(${CheckImage.src})`
 }}>
+
+    .card-shadow {
+        box-shadow: 10px 10px 4px 0 rgba(0,0,0, 0.25);
+        border-radius: 20px;
+    }
     .card {
         border-radius: 20px;
         background-color: #FEF9EE;
-        box-shadow: 10px 10px 4px 0 rgba(0,0,0, 0.25);
         min-width: 350px;
         width: 350px;
         height: auto;
@@ -109,4 +115,39 @@ import CheckImage from './../asetts/image/check-icon.svg';
     }
 }
 
+    .animated__clipView {
+        box-shadow: 10px 10px 4px 0 rgba(0,0,0, 0.25) ;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.8s ease;
+  
+ 
+}
+
+ .animated__clipView.js-show {
+    clip-path: inset(0 0 0 0);
+  }
+
 </style>
+
+<script>
+
+import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+    window.addEventListener('load',function(){
+ gsap.registerPlugin(ScrollTrigger);
+
+	const clipViewItems = document.querySelectorAll('.animated__clipView');
+	clipViewItems.forEach(item => {
+	  ScrollTrigger.create({
+	    trigger: item,
+	    start: "top 70%",
+	    onEnter: () => {
+	    
+	      item.classList.add("js-show");
+	    }
+	  });
+	});
+});
+</script>

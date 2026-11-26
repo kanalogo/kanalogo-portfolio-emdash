@@ -93,7 +93,7 @@ import Breadcrumb from "./../../../../components/Breadrumb.astro";
 
 <Base title={`${term.label} posts`} description={`Posts in ${term.label}`}>
 	<h1></h1>
-	<section class="works">
+	<section class="animation">
 		<div class="l-inner">
 			<div class="breadcrumb__wrapper">
 				<Breadcrumb
@@ -109,7 +109,7 @@ import Breadcrumb from "./../../../../components/Breadrumb.astro";
 				
 				<ul class="cat__list">
 					{categories.map((category) => (
-					  <li class="cat__item">
+					  <li class="cat__item ">
 						<a
 						  href={categoryUrl(category.slug)}
 						  aria-current={category.slug === term.slug ? "page" : undefined}
@@ -131,13 +131,13 @@ import Breadcrumb from "./../../../../components/Breadrumb.astro";
   const postCategories = post.data.terms?.ani_cat?? [];
 
   return (
-    <li>
-      <a href={`/animation/${post.id}`}>
+    <li class="animated__fadeIn ">
+      <div>
 		{movieUrl && (
 		<div {...post.edit.movie} class="image__block"><video src={movieUrl} autoplay muted loop playsinline></video></div>
 		)}
 		<h2 {...post.edit.title} class="title">{post.data.title}</h2>
-      </a>
+      </div>
     </li>
   );
 })}
@@ -170,9 +170,9 @@ import Breadcrumb from "./../../../../components/Breadrumb.astro";
 		display: flex;
 		justify-content: flex-end;
 	}
-		.works {
+		.animation {
 			padding-block: 98px;
-		background-image: var(--yellow);
+			background-image: var(--animation-bg, var(--yellow));
 		background-repeat-y: repeat;
 		background-size: contain;
 
@@ -180,7 +180,7 @@ import Breadcrumb from "./../../../../components/Breadrumb.astro";
 		padding-block: 136.5px 108px;
 		}
 	}
-	}
+	
 	
 		.contents {
 			margin-top: 32px;
@@ -232,7 +232,7 @@ import Breadcrumb from "./../../../../components/Breadrumb.astro";
 		}
 		.content__grid {
 			display: grid;
-			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
 			gap: 20px;
 
 			@media screen and ( max-width:768px ){
@@ -240,9 +240,7 @@ import Breadcrumb from "./../../../../components/Breadrumb.astro";
 		}
 			
 		}
-		.content__grid li {
-			background-color: #fff;
-		}
+	
 		.image__block {
 			width: 100%;
 			aspect-ratio: 1.5 / 1;
@@ -305,6 +303,45 @@ import Breadcrumb from "./../../../../components/Breadrumb.astro";
 			line-height: 1.2;
 			text-decoration: underline;
 		}
+		.animated__fadeIn {
+		
+			opacity: 0;
+			translate: 0 40px;
+			transition: opacity 0.3s ease, translate 0.3s ease;
+			}
+		
+				.animated__fadeIn.js-show {
+				opacity: 1;
+				translate: 0 0;
+			}
 	
 	</style>
+
+	<script>
+
+const animation = document.querySelector<HTMLElement>(".animation");
+  const backgrounds = ["--yellow", "--blue", "--green"];
+
+  if (animation) {
+    const index = Math.floor(Math.random() * backgrounds.length);
+    animation.style.setProperty("--animation-bg", `var(${backgrounds[index]})`);
+  }
+  
+  function showCardsInOrder() {
+    const timeDelay = 250;
+    const cards = document.querySelectorAll(".animated__fadeIn");
+
+    cards.forEach((card, index) => {
+      window.setTimeout(() => {
+        card.classList.add("js-show");
+      }, index * timeDelay);
+    });
+  }
+
+  if (document.readyState === "complete") {
+    showCardsInOrder();
+  } else {
+    window.addEventListener("load", showCardsInOrder, { once: true });
+  }
+	</script>
 	

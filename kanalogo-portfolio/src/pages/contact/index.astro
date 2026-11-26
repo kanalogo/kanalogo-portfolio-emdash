@@ -134,12 +134,12 @@ image={seo.ogImage}
 	justify-content: flex-end;
 	margin-bottom: 20px;
 }
-    .contact {
-        padding-block: 72px 149.56px;
-        background-color: #fff;
-        background-image: var(--yellow);
-	background-repeat-y: repeat;
-	background-size: contain;
+.contact {
+  padding-block: 72px 149.56px;
+  background-color: #fff;
+  background-image: var(--contact-bg, var(--yellow));
+  background-repeat: repeat-y;
+  background-size: contain;
   position: relative;
 
   @media screen and ( max-width:768px ){
@@ -147,7 +147,10 @@ image={seo.ogImage}
       margin-top: 30px;
       
 		}
-    }
+}
+
+
+    
     
     .contents {
         display: flex;
@@ -335,3 +338,15 @@ textarea {
     }
 
 </style>
+
+<script>
+ 
+  const contact = document.querySelector<HTMLElement>(".contact");
+  const backgrounds = ["--yellow", "--blue", "--green"];
+
+  if (contact) {
+    const index = Math.floor(Math.random() * backgrounds.length);
+    contact.style.setProperty("--contact-bg", `var(${backgrounds[index]})`);
+  }
+
+</script>

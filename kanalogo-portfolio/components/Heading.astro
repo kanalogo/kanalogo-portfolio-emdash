@@ -1,12 +1,13 @@
 ---
 const { title,subTitle } = Astro.props;
+
 ---
 
-<hgroup>
-<h2>
+<hgroup class="animated__clipView">
+<h2 >
  {title}
 </h2>
-<p>
+<p >
     {subTitle}
 </p>
 </hgroup>
@@ -14,6 +15,7 @@ const { title,subTitle } = Astro.props;
 <style>
     hgroup {
         display: inline-block;
+        padding-inline: 40px;
 
         @media screen and ( max-width:768px ){
 	        width: fit-content;
@@ -46,4 +48,37 @@ const { title,subTitle } = Astro.props;
 		}
 
     }
+
+    hgroup.animated__clipView {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.8s ease;
+  
+ 
+}
+ hgroup.animated__clipView.js-show {
+    clip-path: inset(0 0 0 0);
+  }
 </style>
+
+<script>
+    import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+    window.addEventListener('load',function(){
+ gsap.registerPlugin(ScrollTrigger);
+
+    const clipViewItems = document.querySelectorAll('.animated__clipView');
+    clipViewItems.forEach(item => {
+      ScrollTrigger.create({
+        trigger: item,
+        start: "top 70%", 
+        onEnter: () => {
+          item.classList.add("js-show");
+        }
+      });
+    });
+});
+
+</script>

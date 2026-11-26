@@ -143,4 +143,48 @@ const switchViewport = (maxWidth) => {
         })
       });
   });
+
+  //Lenis ===========
+let lenis = null;
+let breakpoint = 768;
+
+function initializeLenis() {
+  if (window.innerWidth >= breakpoint && !lenis) {
+    lenis = new Lenis({
+      // Lenisの設定
+    });
+    function raf(time) {
+      if (lenis) {
+        lenis.raf(time);
+      }
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+  }
+}
+
+function destroyLenis() {
+  if (lenis) {
+    lenis.destroy();
+    lenis = null;
+  }
+}
+
+// ウィンドウのリサイズ時にもLenisのインスタンスを再初期化
+window.addEventListener('resize', function() {
+  if (window.innerWidth >= breakpoint) {
+    initializeLenis();
+  } else {
+    destroyLenis();
+  }
+});
+
+// 初期化
+initializeLenis();
+
+
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
   

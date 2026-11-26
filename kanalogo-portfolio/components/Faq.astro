@@ -1,8 +1,9 @@
 ---
 const { mainText,subText } = Astro.props;
+import { gsap } from "gsap";
 ---
 
-<div class="faq">
+<div class="faq animated__fadeIn --delay0">
     <div class="faq__inner">
       <div class="faq__items">
         <details class="faq__item js-details" open="true">
@@ -126,10 +127,29 @@ details[open] .faq__question::before {
 		}
 }
 
+.animated__fadeIn {
+ 
+    opacity: 0;
+    translate: 0 40px;
+    transition: opacity 0.3s ease, translate 0.3s ease;
+
+    
+    }
+   
+     .animated__fadeIn.js-show {
+    opacity: 1;
+    translate: 0 0;
+  }
+
 </style>
 
 <script>
-  import { gsap } from "gsap";
+
+import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+  
 
   document
     .querySelectorAll<HTMLDetailsElement>("details.js-details")
@@ -169,4 +189,32 @@ details[open] .faq__question::before {
         });
       });
     });
+
+    window.addEventListener('load',function(){
+	gsap.registerPlugin(ScrollTrigger);
+	
+	const timeDelay = 250;
+	const maxItemNumber = 3;
+	
+
+	for (let i = 0; i < maxItemNumber; i++) {
+	  const fadeInItems = document.querySelectorAll(`.animated__fadeIn.--delay${i}`);
+	  fadeInFunction(fadeInItems, i * timeDelay);
+	}
+	
+	function fadeInFunction(fadeInItems, timeout) {
+	  fadeInItems.forEach(item => {
+	    ScrollTrigger.create({
+	      trigger: item,
+	      start: "top 70%", 
+	      onEnter: () => {
+	        
+	        setTimeout(() => {
+	          item.classList.add("js-show");
+	        }, timeout);
+	      }
+	    });
+	  });
+	}
+});
 </script>

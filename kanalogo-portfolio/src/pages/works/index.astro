@@ -85,8 +85,8 @@ title={`${pageTitle}`}
 		) : (
 			<ul class="content__grid">
 				
-				{postsWithTags.map(({ post, tags }) => (
-					<li class="">
+				{postsWithTags.map(({ post, tags }, index) => (
+					<li class={`animated__fadeIn mouse-large`}>
 						<a href={`/works/${post.id}`}>
 							{post.data.featured_image && (
 								<div {...post.edit.featured_image} class="image__block"><Image image={post.data.featured_image}/></div>
@@ -106,6 +106,8 @@ title={`${pageTitle}`}
 			</ul>
 		)
 	}
+	<!-- マウスストーカー -->
+<div id="js-mouse"></div>
 	</div><!-- /.main -->
 	</div><!-- /.contents -->
 	<nav aria-label="Pagination" class="pagination">
@@ -134,7 +136,7 @@ title={`${pageTitle}`}
 }
 	.works {
 		padding-block: 98px;
-	background-image: var(--yellow);
+		background-image: var(--works-bg, var(--yellow));
 	background-repeat-y: repeat;
 	background-size: contain;
 
@@ -207,6 +209,13 @@ title={`${pageTitle}`}
 		position: sticky;
 		top:30px;
 		background-color: #fff;
+		transition: all 0.3s ease-in;
+
+		@media (hover: hover) {
+		&:hover {
+			
+		}
+		}
 	}
 	.image__block {
         width: 100%;
@@ -270,5 +279,99 @@ title={`${pageTitle}`}
 		line-height: 1.2;
 		text-decoration: underline;
 	}
+	.animated__fadeIn {
+		
+			opacity: 0;
+			translate: 0 40px;
+			transition: opacity 0.3s ease, translate 0.3s ease;
+			}
+		
+				.animated__fadeIn.js-show {
+				opacity: 1;
+				translate: 0 0;
+			}
+			#js-mouse {
+			pointer-events: none;
+			cursor: none;
+			position: fixed;
+			z-index: 9999;
+
+			top: -5px; 
+			left: -5px;
+			width: 0px;
+			height: 0px;
+			transform: translate(0,0);
+
+	
+			background: rgba(245, 240, 235, 0.9);
+			border-radius: 50%;
+
+			transition: width 0.3s, height 0.3s, top 0.3s, left 0.3s;
+			
+			
+			}
+			#js-mouse.js-hover {
+				transition: width 0.3s, height 0.3s, top 0.3s, left 0.3s;
+			
+				top: -60px;
+				left: -60px;
+				width: 100px;
+				height: 100px;
+			
+			}
+			#js-mouse.js-hover::before {
+				content: "VIEW";
+				font-size: 20px;
+				color: rgba(74, 69, 64, 0.6);
+				font-family: "Noto Serif JP", serif;
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				translate: -50% -50%;
+			} 
 
 </style>
+
+<script>
+
+const works = document.querySelector<HTMLElement>(".works");
+  const backgrounds = ["--yellow", "--blue", "--green"];
+
+  if (works) {
+    const index = Math.floor(Math.random() * backgrounds.length);
+    works.style.setProperty("--works-bg", `var(${backgrounds[index]})`);
+  }
+
+  function showCardsInOrder() {
+    const timeDelay = 250;
+    const cards = document.querySelectorAll(".animated__fadeIn");
+
+    cards.forEach((card, index) => {
+      window.setTimeout(() => {
+        card.classList.add("js-show");
+      }, index * timeDelay);
+    });
+  }
+
+  if (document.readyState === "complete") {
+    showCardsInOrder();
+  } else {
+    window.addEventListener("load", showCardsInOrder, { once: true });
+  }
+const mouseStalker = document.querySelector("#js-mouse");
+const stalkerArea = document.querySelectorAll(".mouse-large");
+
+document.addEventListener("mousemove", function(e) {
+  const x = e.clientX;
+  const y = e.clientY;
+  mouseStalker.style.transform = "translate(" + x + "px," + y + "px)";
+});
+stalkerArea.forEach(link => {
+  link.addEventListener("mouseenter", function() {
+    mouseStalker.classList.add('js-hover');
+  });
+  link.addEventListener("mouseleave", function() {
+    mouseStalker.classList.remove('js-hover');
+  });
+});
+</script>

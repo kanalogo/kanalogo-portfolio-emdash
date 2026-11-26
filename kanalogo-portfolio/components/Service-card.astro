@@ -1,8 +1,8 @@
 ---
-const { title,image,text,copy1,copy2 } = Astro.props;
+const { title,image,text,copy1,copy2,delayNum } = Astro.props;
 ---
 
-<div class="card">
+<div class={`card animated__fadeIn --delay${delayNum}`}>
     <div class="card__inner">
         <div class="card__top">
             <div class="image__block"><img src={image.src} alt="" class="image"></div>
@@ -128,4 +128,55 @@ const { title,image,text,copy1,copy2 } = Astro.props;
 		}
     }
 
+
+    .animated__fadeIn {
+  
+    opacity: 0;
+    translate: 0 40px;
+    transition: opacity 0.3s ease, translate 0.3s ease;
+
+    
+    }
+
+     .animated__fadeIn.js-show {
+    opacity: 1;
+    translate: 0 0;
+  }
+
 </style>
+
+<script>
+
+import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+    window.addEventListener('load',function(){
+	gsap.registerPlugin(ScrollTrigger);
+	
+	const timeDelay = 250; 
+	const maxItemNumber = 3; 
+	
+
+	for (let i = 0; i < maxItemNumber; i++) {
+	  const fadeInItems = document.querySelectorAll(`.animated__fadeIn.--delay${i}`);
+	  fadeInFunction(fadeInItems, i * timeDelay);
+	}
+	
+	function fadeInFunction(fadeInItems, timeout) {
+	  fadeInItems.forEach(item => {
+	    ScrollTrigger.create({
+	      trigger: item,
+	      start: "top 70%", 
+	     
+	      onEnter: () => {
+	       
+	        setTimeout(() => {
+	          item.classList.add("js-show");
+	        }, timeout);
+	      }
+	    });
+	  });
+	}
+});
+</script>
