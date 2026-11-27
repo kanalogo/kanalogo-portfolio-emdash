@@ -18,7 +18,7 @@ export default defineConfig({
 			database: d1({ binding: "DB", session: "auto", coalesce: true }),
 			storage: r2({ binding: "MEDIA" }),
 			maxUploadSize: 500 * 1024 * 1024,
-			sandboxRunner: sandbox(),
+	
 		}),
 	],
 	devToolbar: { enabled: false },

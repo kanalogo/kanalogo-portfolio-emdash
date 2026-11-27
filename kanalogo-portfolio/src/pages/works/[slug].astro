@@ -146,7 +146,7 @@ items={[
 			</dl>
 			<dl class="desc__list">
 				<dt class="desc__title"><p>Github URL</p></dt><!-- /.desc__title -->
-				<dd class="desc__content"><a>{desc.github}</a></dd><!-- /.desc__conte -->
+				<dd class="desc__content"><a href={desc.github}>{desc.github}</a></dd><!-- /.desc__conte -->
 			</dl>
 			<dl class="desc__list">
 				<dt class="desc__title"><p>使用技術</p></dt><!-- /.desc__title -->
@@ -171,7 +171,7 @@ items={[
 			<p class="except"{...post.edit.excerpt}>{post.data.excerpt}</p>
 			<div class="url__block">
 				<div class="url__icon">URL</div>
-				<a class="url__link"{...post.edit.url}>{post.data.url}</a>
+				<a href={post.data.url} class="url__link"{...post.edit.url}>{post.data.url}</a>
 			</div>
 		</div>
 
@@ -205,6 +205,7 @@ items={[
 }
 .work-single {
 	background-image: var(--works-bg, var(--yellow));
+	background-attachment: fixed;
 	background-repeat-y: repeat;
 	background-size: contain;
 	padding-block: 108px 64px;

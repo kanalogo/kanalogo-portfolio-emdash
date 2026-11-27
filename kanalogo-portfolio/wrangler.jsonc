@@ -3,11 +3,14 @@
 	"name": "my-emdash-site",
 	"main": "./src/worker.ts",
 	"compatibility_date": "2026-02-24",
-	"compatibility_flags": ["nodejs_compat"],
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
 	"d1_databases": [
 		{
 			"binding": "DB",
 			"database_name": "my-emdash-site",
+			"database_id": "a979ebff-9e89-4dbb-851f-470a306e599a"
 		},
 	],
 	"r2_buckets": [
@@ -20,9 +23,15 @@
 	// "worker_loaders": [{ "binding": "LOADER" }],
 	// General maintenance cron trigger
 	"triggers": {
-		"crons": ["* * * * *"],
+		"crons": [
+			"* * * * *"
+		],
 	},
-	"worker_loaders": [
-  { "binding": "LOADER" }
-],
+	"kv_namespaces": [
+  {
+    "binding": "SESSION",
+    "id": "fb59302f3c1b411b9029d08e16202aa7"
+  }
+]
+	
 }

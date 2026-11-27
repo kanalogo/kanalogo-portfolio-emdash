@@ -171,6 +171,7 @@ import Breadcrumb from "./../../../../components/Breadrumb.astro";
 		.works {
 			padding-block: 98px;
 			background-image: var(--works-bg, var(--yellow));
+			background-attachment: fixed;  
 		background-repeat-y: repeat;
 		background-size: contain;
 
@@ -364,7 +365,7 @@ const works = document.querySelector<HTMLElement>(".works");
     const index = Math.floor(Math.random() * backgrounds.length);
     works.style.setProperty("--works-bg", `var(${backgrounds[index]})`);
   }
-  
+
   function showCardsInOrder() {
     const timeDelay = 250;
     const cards = document.querySelectorAll(".animated__fadeIn");
